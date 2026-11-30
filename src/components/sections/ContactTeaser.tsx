@@ -60,7 +60,7 @@ export const ContactTeaser: React.FC<ContactTeaserProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Right Column: Contact Details & Office Notice */}
+          {/* Right Column: Contact Details & Office Notices */}
           <div className="lg:col-span-5 p-8 bg-[#F7F8FA] border border-slate-200 rounded-sm space-y-6">
             <div className="text-xs font-mono uppercase tracking-widest text-slate-500 pb-3 border-b border-slate-200 font-bold">
               Post Supplies & Services Inquiry Desk
@@ -96,11 +96,14 @@ export const ContactTeaser: React.FC<ContactTeaserProps> = ({ onNavigate }) => {
 
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#176B9A] shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-bold text-[#102A43]">Business Address</div>
-                  <div className="text-slate-600 text-[11px] leading-relaxed">
-                    {COMPANY_CONTACT.address.fullFormatted}
-                  </div>
+                <div className="space-y-2">
+                  <div className="font-bold text-[#102A43]">Business Addresses (Mumbai)</div>
+                  {COMPANY_CONTACT.locations.map((loc) => (
+                    <div key={loc.id} className="text-slate-600 text-[11px] leading-relaxed">
+                      <span className="font-semibold text-slate-800">{loc.name}:</span>{' '}
+                      {loc.fullFormatted}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

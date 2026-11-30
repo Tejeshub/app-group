@@ -93,9 +93,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Verified Contact Details Column */}
           <div className="lg:col-span-4 space-y-4">
             <h4 className="text-xs font-mono uppercase tracking-widest text-[#7FC6E6]">
-              Contact Details
+              Contact Details & Locations
             </h4>
-            <ul className="space-y-3 text-xs font-mono text-slate-300">
+            <ul className="space-y-3.5 text-xs font-mono text-slate-300">
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-[#49B8D6] shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
@@ -106,6 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   ))}
                 </div>
               </li>
+
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-[#49B8D6] shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
@@ -117,21 +118,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   </a>
                 </div>
               </li>
+
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#49B8D6] shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <span className="text-slate-300 leading-relaxed block">
-                    {COMPANY_CONTACT.address.fullFormatted}
-                  </span>
-                  <a
-                    href={COMPANY_CONTACT.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#49B8D6] hover:underline text-[11px]"
-                  >
-                    <span>Google Maps</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                <div className="space-y-2.5">
+                  {COMPANY_CONTACT.locations.map((loc) => (
+                    <div key={loc.id} className="space-y-0.5">
+                      <span className="text-white font-bold block">{loc.name}:</span>
+                      <span className="text-slate-300 block">{loc.fullFormatted}</span>
+                      <a
+                        href={loc.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#49B8D6] hover:underline text-[11px]"
+                      >
+                        <span>Google Maps</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </li>
             </ul>
