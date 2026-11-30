@@ -1,0 +1,401 @@
+import React, { useState, useEffect } from 'react';
+import {
+  getProductBySlug,
+  getRelatedProducts,
+} from '../../data/products';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Sliders,
+  Cpu,
+  ShieldCheck,
+  Layers,
+  HelpCircle,
+} from 'lucide-react';
+
+interface ProductDetailPageProps {
+  slug: string;
+  onNavigate: (url: string) => void;
+}
+
+export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
+  slug,
+  onNavigate,
+}) => {
+  const product = getProductBySlug(slug);
+  const [activeImage, setActiveImage] = useState<string>(product?.image || '');
+
+  // Reset active image whenever slug/product changes
+  const [lastProductSlug, setLastProductSlug] = useState(slug);
+  if (product && product.slug !== lastProductSlug) {
+    setLastProductSlug(product.slug);
+    setActiveImage(product.image);
+  }
+
+  useEffect(() => {
+    if (product) {
+      // Dynamic SEO document title and meta updates
+      document.title = `${product.name} | APP Group Laboratory Equipment`;
+      window.scrollTo(0, 0);
+    }
+  }, [product]);
+
+  if (!product) {
+    return (
+      <div className="pt-32 pb-24 min-h-[70vh] bg-[#F7F8FA] flex items-center justify-center">
+        <div className="w-full max-w-xl mx-auto px-4 text-center bg-white p-12 border border-slate-200 rounded-sm space-y-4">
+          <HelpCircle className="w-10 h-10 text-slate-400 mx-auto" />
+          <h1 className="text-2xl font-bold text-[#102A43]">Product Configuration Not Found</h1>
+          <p className="text-sm text-slate-600 font-mono">
+            The requested equipment slug "{slug}" does not match an active configuration in the verified catalogue.
+          </p>
+          <div className="pt-4">
+            <button
+              onClick={() => onNavigate('/products')}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#102A43] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Return to Equipment Catalogue</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const relatedProducts = getRelatedProducts(product.slug, 2);
+
+  // Group specs by group category
+  const specGroups = product.specs.reduce<Record<string, typeof product.specs>>(
+    (acc, spec) => {
+      const g = spec.group || 'System & Control';
+      if (!acc[g]) acc[g] = [];
+      acc[g].push(spec);
+      return acc;
+    },
+    {}
+  );
+
+  return (
+    <div className="pt-24 lg:pt-28 pb-24 bg-[#F7F8FA] min-h-screen">
+      {/* Editorial Header & Breadcrumb Nav */}
+      <section className="bg-white border-b border-slate-200 py-8 lg:py-12">
+        <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8">
+          {/* Breadcrumbs */}
+          <nav aria-label="Breadcrumb path" className="mb-6 flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">
+            <button
+              onClick={() => onNavigate('/')}
+              className="hover:text-[#176B9A] transition-colors"
+            >
+              Home
+            </button>
+            <span>/</span>
+            <button
+              onClick={() => onNavigate('/products')}
+              className="hover:text-[#176B9A] transition-colors"
+            >
+              Equipment Catalogue
+            </button>
+            <span>/</span>
+            <span className="text-[#176B9A]">{product.category}</span>
+            <span>/</span>
+            <span className="text-[#102A43] font-bold truncate max-w-xs sm:max-w-md">
+              {product.modelCode}
+            </span>
+          </nav>
+
+          {/* Model Tag & Main Title */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 space-y-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="bg-[#102A43] text-white text-xs font-mono font-bold px-2.5 py-1 rounded-xs">
+                  {product.modelCode}
+                </span>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#176B9A] font-semibold">
+                  {product.category}
+                </span>
+                {product.manufacturer && (
+                  <span className="text-xs font-mono text-slate-400">
+                    • Manufactured by {product.manufacturer} ({product.countryOfOrigin})
+                  </span>
+                )}
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#102A43] tracking-tight leading-[1.1]">
+                {product.name}
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+                {product.tagline}
+              </p>
+            </div>
+
+            {/* Quick Actions Card */}
+            <div className="lg:col-span-4 p-6 bg-[#F7F8FA] border border-slate-200 rounded-sm space-y-3">
+              <div className="text-xs font-mono uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-200 font-bold">
+                Equipment Information Desk
+              </div>
+              <div className="text-xs font-mono text-slate-600 leading-relaxed">
+                European factory documentation, modular unit options, and technical support available for this system.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Detail Content Grid */}
+      <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          {/* Left Column: Photographic Presentation & Included Modules */}
+          <div className="lg:col-span-6 space-y-8">
+            {/* Primary High-Resolution Product Photograph */}
+            <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-10 shadow-xs relative">
+              <div className="aspect-square w-full flex items-center justify-center p-4 bg-slate-50/80 border border-slate-200/80 rounded-sm overflow-hidden">
+                <img
+                  src={activeImage || product.image}
+                  alt={product.name}
+                  className="w-full h-full object-contain"
+                  loading="eager"
+                />
+              </div>
+
+              {/* Multi-image thumbnail gallery if additional images exist */}
+              {product.galleryImages && product.galleryImages.length > 1 && (
+                <div className="flex items-center gap-3 mt-4 pt-4 border-t border-slate-200">
+                  {product.galleryImages.map((img, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setActiveImage(img)}
+                      className={`w-16 h-16 p-1 border rounded-xs transition-colors ${
+                        activeImage === img ? 'border-[#176B9A] bg-slate-100' : 'border-slate-200 bg-white'
+                      }`}
+                      aria-label={`View image thumbnail ${idx + 1}`}
+                    >
+                      <img src={img} alt="" className="w-full h-full object-contain" />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-4 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>Model Code: {product.modelCode}</span>
+                <span>Authentic Equipment Photography</span>
+              </div>
+            </div>
+
+            {/* Included System Units & Hardware Modules */}
+            <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-4">
+              <div className="flex items-center gap-2 pb-3 border-b border-slate-200">
+                <ShieldCheck className="w-4 h-4 text-[#176B9A]" />
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#102A43]">
+                  Included System Units & Software
+                </h2>
+              </div>
+
+              <ul className="space-y-2 text-xs font-mono text-slate-700">
+                {product.modules.map((mod, mIdx) => (
+                  <li key={mIdx} className="flex items-start gap-2.5 p-2 bg-[#F7F8FA] border border-slate-200/80 rounded-xs">
+                    <span className="text-[#176B9A] font-bold">✓</span>
+                    <span>{mod}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Target Scientific Applications */}
+            {product.applications && product.applications.length > 0 && (
+              <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-2 pb-3 border-b border-slate-200">
+                  <Layers className="w-4 h-4 text-[#176B9A]" />
+                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#102A43]">
+                    Target Laboratory Applications
+                  </h2>
+                </div>
+
+                <ul className="space-y-2 text-xs font-mono text-slate-700">
+                  {product.applications.map((app, aIdx) => (
+                    <li key={aIdx} className="flex items-start gap-2.5">
+                      <span className="text-[#176B9A] font-bold">•</span>
+                      <span>{app}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Narrative Overview & Grouped Technical Specifications */}
+          <div className="lg:col-span-6 space-y-8">
+            
+            {/* Full Verified Description */}
+            <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-4">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#176B9A]">
+                System Architecture & Overview
+              </h2>
+              <div className="text-sm text-slate-700 leading-relaxed space-y-3 font-sans">
+                <p>{product.fullDescription}</p>
+              </div>
+            </div>
+
+            {/* Sub-Assembly Features List */}
+            {product.features && product.features.length > 0 && (
+              <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-2 pb-3 border-b border-slate-200">
+                  <Cpu className="w-4 h-4 text-[#176B9A]" />
+                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#102A43]">
+                    Key Sub-Assembly Capabilities
+                  </h2>
+                </div>
+
+                <div className="space-y-4">
+                  {product.features.map((feat) => (
+                    <div
+                      key={feat.index}
+                      className="p-4 bg-[#F7F8FA] border border-slate-200 rounded-xs space-y-1"
+                    >
+                      <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#102A43]">
+                        <span className="px-1.5 py-0.2 bg-[#102A43] text-white text-[10px] rounded-xs">
+                          {feat.index}
+                        </span>
+                        <span>{feat.title}</span>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                        {feat.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Verified Technical Specifications Table (Grouped by Fluidics, Optics, Injection, etc.) */}
+            <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-[#176B9A]" />
+                  <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#102A43]">
+                    Verified Engineering Specifications
+                  </h2>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400">SI Units & Traceability</span>
+              </div>
+
+              <div className="space-y-6">
+                {Object.entries(specGroups).map(([groupName, specs]) => (
+                  <div key={groupName} className="space-y-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#176B9A] pb-1 border-b border-slate-100">
+                      {groupName}
+                    </h3>
+                    <dl className="divide-y divide-slate-100 text-xs">
+                      {specs.map((spec, sIdx) => (
+                        <div key={sIdx} className="py-2 flex flex-col sm:flex-row sm:justify-between gap-1">
+                          <dt className="text-slate-500 font-mono text-[11px] sm:max-w-[45%]">
+                            {spec.label}
+                          </dt>
+                          <dd className="font-semibold text-[#102A43] font-sans sm:text-right sm:max-w-[55%]">
+                            {spec.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom Support Banner */}
+            <div className="p-8 bg-[#102A43] text-white rounded-sm space-y-3">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#7FC6E6]">
+                Technical Orientation
+              </div>
+              <h3 className="text-xl font-bold tracking-tight">
+                Modular Chromatography Configurations
+              </h3>
+              <p className="text-xs text-slate-300 leading-relaxed font-mono">
+                Pumps, autosamplers, column ovens, and diode array detectors can be configured according to analytical protocol requirements.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* Related Equipment Configurations */}
+        {relatedProducts.length > 0 && (
+          <div className="mt-20 pt-12 border-t border-slate-300 space-y-8">
+            <div className="flex items-center justify-between">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-widest text-[#176B9A] font-bold">
+                  Complementary Configurations
+                </span>
+                <h3 className="text-2xl font-bold text-[#102A43] tracking-tight mt-1">
+                  Related Chromatography Systems
+                </h3>
+              </div>
+              <button
+                onClick={() => onNavigate('/products')}
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#176B9A] hover:text-[#102A43] transition-colors"
+              >
+                <span>Browse All Equipment</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {relatedProducts.map((rel) => {
+                const relUrl = `/products/${rel.slug}`;
+                return (
+                  <article
+                    key={rel.id}
+                    className="p-6 bg-white border border-slate-200 rounded-sm hover:border-[#176B9A] transition-colors flex flex-col justify-between space-y-4 group"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="w-24 h-24 p-2 bg-slate-50 border border-slate-200 rounded-xs shrink-0 flex items-center justify-center">
+                        <img src={rel.image} alt={rel.name} className="w-full h-full object-contain" />
+                      </div>
+                      <div className="space-y-1">
+                        <div className="text-[10px] font-mono font-bold text-[#176B9A] uppercase tracking-wider">
+                          {rel.modelCode} • {rel.category}
+                        </div>
+                        <h4 className="text-base font-bold text-[#102A43] group-hover:text-[#176B9A] transition-colors">
+                          <a
+                            href={relUrl}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate(relUrl);
+                            }}
+                          >
+                            {rel.name}
+                          </a>
+                        </h4>
+                        <p className="text-xs text-slate-500 line-clamp-2">
+                          {rel.shortDescription}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
+                      <span className="text-slate-400">{rel.specs[1]?.label}: {rel.specs[1]?.value}</span>
+                      <a
+                        href={relUrl}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(relUrl);
+                        }}
+                        className="text-[#176B9A] font-bold inline-flex items-center gap-1 hover:underline"
+                      >
+                        <span>Specifications</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
