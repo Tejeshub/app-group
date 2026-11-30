@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Logo } from './common/Logo';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   currentPath?: string;
@@ -94,21 +94,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
                 );
               })}
             </ul>
-
-            <div className="h-4 w-px bg-white/20 mx-3" aria-hidden="true" />
-
-            {/* Direct Contact Action */}
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick({ label: 'Contact', href: '/contact' });
-              }}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-sm bg-[#176B9A] text-white text-xs font-semibold hover:bg-[#49B8D6] hover:text-[#0A1C2E] transition-all duration-150 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A]"
-            >
-              <span>Contact Us</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-90" />
-            </a>
           </nav>
 
           {/* Mobile Navigation Toggle */}
@@ -169,20 +154,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
               );
             })}
           </ul>
-
-          <div className="pt-4">
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick({ label: 'Contact', href: '/contact' });
-              }}
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-sm bg-[#176B9A] text-white font-medium text-xs uppercase tracking-wider hover:bg-[#49B8D6] hover:text-[#0A1C2E] transition-colors"
-            >
-              <span>Contact APP Group</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
         </div>
       </div>
     </>

@@ -22,9 +22,10 @@ interface ColorStop {
 
 const PALETTE: ColorStop[] = [
   { pos: 0.00, r: 234, g: 247, b: 251 }, // Foam
-  { pos: 0.38, r: 127, g: 198, b: 230 }, // Sky Blue
-  { pos: 0.67, r:  46, g: 124, b: 192 }, // Cobalt
-  { pos: 1.00, r:  18, g:  58, b: 107 }, // Navy
+  { pos: 0.35, r: 127, g: 198, b: 230 }, // Sky Blue
+  { pos: 0.60, r:  46, g: 124, b: 192 }, // Cobalt
+  { pos: 0.85, r:  18, g:  58, b: 107 }, // Navy
+  { pos: 1.00, r:   8, g:  24, b:  46 }, // Midnight Deep Navy
 ];
 
 function samplePalette(val: number): [number, number, number] {
@@ -160,14 +161,18 @@ export const DitherGridCanvas: React.FC<DitherGridCanvasProps> = ({
           
           let val = (nx * 0.4 + ny * 0.6) + wave1 + wave2;
 
-          // Subtle cursor interaction (slight wave disturbance around pointer)
+          // Pronounced cursor interaction (creates deep, dark dimensional depression/contrast on pointer)
           if (hasMouse) {
             const dx = nx - mouseX;
             const dy = ny - mouseY;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 0.25) {
-              const influence = Math.cos((dist / 0.25) * (Math.PI / 2));
-              val += influence * 0.12 * amt;
+            const radius = 0.32;
+            if (dist < radius) {
+              // Higher value pulls toward deep cobalt & midnight navy in PALETTE
+              const normalizedDist = dist / radius;
+              const influence = Math.cos(normalizedDist * (Math.PI / 2));
+              // Shift strongly into darker navy territory
+              val += influence * 0.42 * amt;
             }
           }
 

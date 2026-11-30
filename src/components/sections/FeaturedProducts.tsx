@@ -131,83 +131,90 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
 
                 {/* 
                   Refined Showcase Layout:
-                  - Left: High-resolution hardware image with integrated SVG connector lines and pinpoint target nodes
-                  - Right: Detailed sub-assembly callouts, engineering specifications, and included units
-                  - Full-width composition with optimal aspect ratio, perfectly aligned pins, and no awkward horizontal gaps
+                  - Left: Perfectly proportioned hardware diagram (h-[440px] - h-[480px]) with leaders extending to clean floating callouts
+                  - Right: Full engineering specifications & modules fitting naturally without vertical gaps
                 */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-white p-6 sm:p-8 lg:p-10 rounded-sm border border-slate-200 shadow-xs">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-white p-6 sm:p-8 rounded-sm border border-slate-200 shadow-xs">
                   
-                  {/* Left Column: Real Hardware Image with SVG Overlay */}
-                  <div className="lg:col-span-6 relative aspect-square w-full max-w-[620px] mx-auto flex items-center justify-center p-6 bg-slate-50/70 border border-slate-200/80 rounded-sm overflow-hidden">
+                  {/* Left Column (7 cols on lg, 6 cols on xl): Hardware Diagram with External Callouts */}
+                  <div className="lg:col-span-7 xl:col-span-6 relative h-[420px] sm:h-[480px] w-full flex items-center justify-center p-4 sm:p-6 bg-slate-50/70 border border-slate-200/80 rounded-sm overflow-hidden select-none">
                     {/* Background grid */}
                     <div 
                       className="absolute inset-0 opacity-20 bg-[radial-gradient(#176B9A_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"
                       aria-hidden="true"
                     />
 
-                    {/* High-Resolution Actual Product Image */}
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className={`relative z-10 w-full h-full object-contain transition-all duration-700 ease-out cursor-pointer ${
-                        isVisible
-                          ? 'opacity-100 scale-100'
-                          : 'opacity-70 scale-98'
-                      }`}
-                      loading="lazy"
-                      onClick={() => handleProductClick(product)}
-                    />
+                    {/* Centered High-Resolution Hardware Image */}
+                    <div className="relative z-10 w-[55%] h-[82%] flex items-center justify-center">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className={`w-full h-full object-contain transition-all duration-700 ease-out cursor-pointer ${
+                          isVisible
+                            ? 'opacity-100 scale-100'
+                            : 'opacity-70 scale-98'
+                        }`}
+                        loading="lazy"
+                        onClick={() => handleProductClick(product)}
+                      />
+                    </div>
 
-                    {/* Precise SVG Pinpoint Markers and Dynamic Anchor Rays */}
+                    {/* Precise SVG Pinpoint Markers & Connecting Rays */}
                     {features.length > 0 && (
                       <svg
-                        className="absolute inset-0 w-full h-full pointer-events-none z-20"
+                        className="absolute inset-0 w-full h-full pointer-events-none z-20 hidden sm:block"
                         viewBox="0 0 100 100"
                         preserveAspectRatio="none"
                       >
                         {features.map((feat) => {
+                          const isLeft = feat.side === 'left';
+                          // Image is centered horizontally at 22.5% to 77.5% (width 55%), vertically at 9% to 91% (height 82%)
+                          const actualPinX = 22.5 + (feat.originX * 0.55);
+                          const actualPinY = 9 + (feat.originY * 0.82);
+                          const targetX = isLeft ? 1.5 : 98.5;
+
                           return (
                             <g key={feat.index} className="transition-opacity duration-700">
-                              {/* Pulsing indicator circle */}
+                              {/* Pulsing indicator halo */}
                               <circle
-                                cx={feat.originX}
-                                cy={feat.originY}
-                                r="3"
+                                cx={actualPinX}
+                                cy={actualPinY}
+                                r="2.2"
                                 fill="#49B8D6"
-                                opacity="0.25"
+                                opacity="0.3"
                                 className="animate-pulse"
                               />
-                              {/* Sub-assembly target pin node */}
+                              {/* Sub-assembly target pin node on hardware */}
                               <circle
-                                cx={feat.originX}
-                                cy={feat.originY}
-                                r="1.6"
+                                cx={actualPinX}
+                                cy={actualPinY}
+                                r="1.3"
                                 fill="#102A43"
                                 stroke="#49B8D6"
-                                strokeWidth="0.8"
+                                strokeWidth="0.6"
                               />
                               <circle
-                                cx={feat.originX}
-                                cy={feat.originY}
-                                r="0.6"
+                                cx={actualPinX}
+                                cy={actualPinY}
+                                r="0.5"
                                 fill="#E8C84A"
                               />
-                              {/* Connector Ray to edge anchor */}
+                              {/* Connector line extending out to side callout */}
                               <path
-                                d={`M ${feat.originX} ${feat.originY} L ${feat.side === 'left' ? 4 : 96} ${feat.originY}`}
+                                d={`M ${actualPinX} ${actualPinY} L ${targetX} ${actualPinY}`}
                                 fill="none"
                                 stroke="#176B9A"
                                 strokeWidth="0.4"
                                 strokeDasharray="2 1.5"
-                                className={`transition-all duration-1000 ease-out ${
-                                  isVisible ? 'opacity-80' : 'opacity-0'
+                                className={`transition-all duration-700 ease-out ${
+                                  isVisible ? 'opacity-85' : 'opacity-0'
                                 }`}
                               />
-                              {/* Small feature index node at edge */}
+                              {/* Terminal dot at edge */}
                               <circle
-                                cx={feat.side === 'left' ? 4 : 96}
-                                cy={feat.originY}
-                                r="1.2"
+                                cx={targetX}
+                                cy={actualPinY}
+                                r="0.9"
                                 fill="#176B9A"
                               />
                             </g>
@@ -215,60 +222,99 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                         })}
                       </svg>
                     )}
-                  </div>
 
-                  {/* Right Column: Sub-Assembly Annotations & Integrated Specs */}
-                  <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-                    {/* Sub-Assembly Features Detail Cards */}
-                    <div className="space-y-3">
-                      <div className="text-xs font-mono uppercase tracking-wider text-[#102A43] font-bold flex items-center justify-between pb-2 border-b border-slate-200">
-                        <span>Key Sub-Assemblies & Fluidics</span>
-                        <span className="text-[11px] font-mono text-slate-400 font-normal">Indexed on hardware visual</span>
-                      </div>
+                    {/* HTML Callout Cards completely outside the equipment image */}
+                    <div className="absolute inset-0 pointer-events-none z-30 hidden sm:block">
+                      {features.map((feat) => {
+                        const isLeft = feat.side === 'left';
+                        const actualPinY = 9 + (feat.originY * 0.82);
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {features.map((feat) => (
+                        return (
                           <div
-                            key={feat.index}
-                            className="p-3.5 bg-slate-50 border border-slate-200/90 rounded-xs space-y-1 hover:border-[#176B9A] transition-colors"
+                            key={`callout-${feat.index}`}
+                            style={{
+                              left: isLeft ? '2%' : '98%',
+                              top: `${actualPinY}%`,
+                              transform: `translate(${isLeft ? '0%' : '-100%'}, -50%)`,
+                            }}
+                            className="absolute pointer-events-auto max-w-[160px] lg:max-w-[190px]"
                           >
-                            <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#102A43]">
-                              <span className="px-1.5 py-0.2 bg-[#102A43] text-[#49B8D6] text-[10px] rounded-xs font-bold">
-                                {feat.index}
-                              </span>
-                              <span className="leading-tight">{feat.title}</span>
+                            <div
+                              className={`p-2 rounded bg-white/95 border border-slate-300 shadow-xs hover:border-[#176B9A] transition-colors ${
+                                isLeft ? 'text-left' : 'text-right'
+                              }`}
+                            >
+                              <div
+                                className={`flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#102A43] ${
+                                  isLeft ? 'justify-start' : 'justify-end'
+                                }`}
+                              >
+                                {isLeft && (
+                                  <span className="px-1 py-0.2 bg-[#102A43] text-[#49B8D6] text-[9px] rounded-2xs font-bold">
+                                    {feat.index}
+                                  </span>
+                                )}
+                                <span className="leading-tight">{feat.title}</span>
+                                {!isLeft && (
+                                  <span className="px-1 py-0.2 bg-[#102A43] text-[#49B8D6] text-[9px] rounded-2xs font-bold">
+                                    {feat.index}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="mt-1 text-[10px] text-slate-600 font-sans leading-relaxed line-clamp-2">
+                                {feat.description}
+                              </p>
                             </div>
-                            <p className="text-[11px] text-slate-600 leading-relaxed font-sans">
-                              {feat.description}
-                            </p>
                           </div>
-                        ))}
-                      </div>
+                        );
+                      })}
                     </div>
 
+                    {/* Mobile Callout Summary List */}
+                    <div className="absolute bottom-2 left-2 right-2 sm:hidden z-30 flex flex-col gap-1.5 pointer-events-auto">
+                      {features.map((feat) => (
+                        <div
+                          key={`mobile-callout-${feat.index}`}
+                          className="p-1.5 bg-white/95 border border-slate-200 rounded text-left shadow-xs"
+                        >
+                          <div className="flex items-center gap-1.5 font-bold text-[11px] text-[#102A43]">
+                            <span className="font-mono text-[9px] px-1 bg-[#102A43] text-white rounded-2xs">
+                              {feat.index}
+                            </span>
+                            <span>{feat.title}</span>
+                          </div>
+                          <p className="text-[10px] text-slate-600 mt-0.5 line-clamp-1">{feat.description}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                  </div>
+
+                  {/* Right Column (5 cols on lg, 6 cols on xl): Well-proportioned Specs & Hardware Details */}
+                  <div className="lg:col-span-5 xl:col-span-6 flex flex-col justify-between space-y-5">
                     {/* Operational Engineering Parameters */}
-                    <div className="bg-[#F7F8FA] border border-slate-200 rounded-xs p-4 space-y-3">
+                    <div className="bg-[#F7F8FA] border border-slate-200 rounded-xs p-4 sm:p-5 space-y-3">
                       <div className="flex items-center justify-between pb-2 border-b border-slate-200 text-xs font-mono uppercase tracking-wider text-[#102A43] font-bold">
-                        <div className="flex items-center gap-1.5">
-                          <Sliders className="w-3.5 h-3.5 text-[#176B9A]" />
+                        <div className="flex items-center gap-2">
+                          <Sliders className="w-4 h-4 text-[#176B9A]" />
                           <span>Engineering Specifications</span>
                         </div>
                         <span className="text-[10px] font-normal text-slate-400">SI Units</span>
                       </div>
 
-                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs">
-                        {product.specs.slice(0, 6).map((spec, sIdx) => (
+                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
+                        {product.specs.map((spec, sIdx) => (
                           <div key={sIdx} className="flex flex-col py-0.5 border-b border-slate-200/50 last:border-none">
-                            <dt className="text-slate-500 font-mono text-[10px]">{spec.label}</dt>
-                            <dd className="font-semibold text-[#102A43] font-sans mt-0.5">{spec.value}</dd>
+                            <dt className="text-slate-500 font-mono text-[10px] uppercase tracking-wide">{spec.label}</dt>
+                            <dd className="font-semibold text-[#102A43] font-sans mt-0.5 leading-snug">{spec.value}</dd>
                           </div>
                         ))}
                       </dl>
                     </div>
 
                     {/* Included Hardware Modules & Navigation Action */}
-                    <div className="space-y-3 pt-2">
-                      <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-slate-500 font-bold">
                         <CheckSquare className="w-3.5 h-3.5 text-[#176B9A]" />
                         <span>Included System Units & Software</span>
                       </div>
@@ -276,7 +322,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                         {product.modules.map((mod, mIdx) => (
                           <span
                             key={mIdx}
-                            className="text-[10px] font-mono bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-xs shadow-2xs"
+                            className="text-[10px] font-mono bg-slate-50 border border-slate-200 text-slate-700 px-2.5 py-1 rounded-xs shadow-2xs"
                           >
                             {mod}
                           </span>
@@ -290,7 +336,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                             e.preventDefault();
                             handleProductClick(product);
                           }}
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#102A43] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors"
+                          className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-[#102A43] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors shadow-xs"
                         >
                           <span>View Full Technical Specifications</span>
                           <ArrowRight className="w-4 h-4" />
