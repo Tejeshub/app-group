@@ -78,11 +78,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </a>
               </li>
               <li>
-                <a href="/services" onClick={(e) => handleLink(e, '/services')} className="hover:text-white transition-colors">
-                  Technical Services
-                </a>
-              </li>
-              <li>
                 <a href="/contact" onClick={(e) => handleLink(e, '/contact')} className="hover:text-white transition-colors">
                   Contact
                 </a>

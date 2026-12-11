@@ -1,11 +1,12 @@
 export interface OfficeLocation {
-  id: string;
+  id: 'registered-office' | 'office';
   name: string;
   line1: string;
   line2: string;
   area: string;
   city: string;
-  pincode?: string;
+  pincode: string;
+  state: string;
   country: string;
   fullFormatted: string;
   mapsUrl: string;
@@ -14,8 +15,11 @@ export interface OfficeLocation {
 
 export interface CompanyContact {
   name: string;
-  tradingName: string;
   tagline: string;
+  websiteDisplay: string;
+  websiteUrl: string;
+  gstin: string;
+  iecCode: string;
   phones: {
     display: string;
     value: string;
@@ -30,56 +34,69 @@ export interface CompanyContact {
 }
 
 export const COMPANY_CONTACT: CompanyContact = {
-  name: 'APP Group',
-  tradingName: 'Post Supplies & Services',
-  tagline: 'Scientific & Laboratory Equipment Supplier',
+  name: 'APP – BEST SERVICES ASSURED',
+  tagline: 'Precision in Science. Excellence in Service.',
+  websiteDisplay: 'www.appanalytical.com',
+  websiteUrl: 'https://www.appanalytical.com',
+  gstin: '27BDOPP0137M1Z4',
+  iecCode: 'BDOPP0137M',
   phones: [
     { display: '+91 86521 48096', value: '+918652148096' },
     { display: '+91 96199 52266', value: '+919619952266' },
   ],
   emails: [
     { label: 'Engineering & Technical Desk', address: 'eng@app-group.in' },
-    { label: 'Sales & Quotations', address: 'salesaposcientific@gmail.com' },
+    { label: 'Sales & Enquiries', address: 'sales.appscientific@gmail.com' },
   ],
   primaryEmail: 'eng@app-group.in',
-  salesEmail: 'salesaposcientific@gmail.com',
+  salesEmail: 'sales.appscientific@gmail.com',
   locations: [
     {
-      id: 'evershine-mall',
-      name: 'Evershine Mall Office',
-      line1: '172, 1st Floor, Evershine Mall',
-      line2: 'Chincholi Bunder Road',
-      area: 'Malad West',
+      id: 'registered-office',
+      name: 'Registered Office',
+      line1: 'B-11, 01st Floor, Sai Krupa',
+      line2: 'Charkop Village, M.G. Road',
+      area: 'Kandivali (W)',
       city: 'Mumbai',
-      pincode: '400064',
+      pincode: '400067',
+      state: 'Maharashtra',
       country: 'India',
       fullFormatted:
-        '172, 1st Floor, Evershine Mall, Chincholi Bunder Road, Malad West, Mumbai – 400064, India',
+        'B-11, 01st Floor, Sai Krupa, Charkop Village, M.G. Road, Kandivali (W), Mumbai – 400067, Maharashtra, India.',
       mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent('172, 1st floor, Evershine Mall, Chincholi bunder Road, malad west Mumbai India'),
+        encodeURIComponent(
+          'B-11, 01st Floor, Sai Krupa, Charkop Village, M.G. Road, Kandivali West, Mumbai 400067, Maharashtra, India'
+        ),
       embedMapUrl:
         'https://maps.google.com/maps?q=' +
-        encodeURIComponent('172, 1st floor, Evershine Mall, Chincholi bunder Road, malad west Mumbai India') +
+        encodeURIComponent(
+          'B-11, 01st Floor, Sai Krupa, Charkop Village, M.G. Road, Kandivali West, Mumbai 400067, Maharashtra, India'
+        ) +
         '&t=&z=15&ie=UTF8&iwloc=&output=embed',
     },
     {
-      id: 'sai-krupa',
-      name: 'Sai Krupa Office',
-      line1: 'B-1, 1st Floor, Sai Krupa',
-      line2: 'Charkop Village, M.A. Road',
-      area: 'Kandivali West',
+      id: 'office',
+      name: 'Office',
+      line1: 'Unit No. 172, 01st Floor, Evershine PCS',
+      line2: 'Chincholi Bunder, Link Road',
+      area: 'Malad (W)',
       city: 'Mumbai',
-      pincode: '400067',
+      pincode: '400064',
+      state: 'Maharashtra',
       country: 'India',
       fullFormatted:
-        'B-1, 1st Floor, Sai Krupa, Charkop Village, M.A. Road, Kandivali West, Mumbai – 400067, India',
+        'Unit No. 172, 01st Floor, Evershine PCS, Chincholi Bunder, Link Road, Malad (W), Mumbai – 400064, Maharashtra, India.',
       mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent('Sai Krupa, Charkop Village, M.A. Road, Kandivali West, Mumbai 400067 India'),
+        encodeURIComponent(
+          'Unit No. 172, 01st Floor, Evershine PCS, Chincholi Bunder, Link Road, Malad West, Mumbai 400064, Maharashtra, India'
+        ),
       embedMapUrl:
         'https://maps.google.com/maps?q=' +
-        encodeURIComponent('Sai Krupa, Charkop Village, M.A. Road, Kandivali West, Mumbai 400067 India') +
+        encodeURIComponent(
+          'Unit No. 172, 01st Floor, Evershine PCS, Chincholi Bunder, Link Road, Malad West, Mumbai 400064, Maharashtra, India'
+        ) +
         '&t=&z=15&ie=UTF8&iwloc=&output=embed',
     },
   ],

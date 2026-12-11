@@ -44,7 +44,7 @@ export const ContactTeaser: React.FC<ContactTeaserProps> = ({ onNavigate }) => {
               <a
                 href="/contact"
                 onClick={handleContactClick}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-sm bg-[#102A43] text-white font-semibold text-sm hover:bg-[#176B9A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102A43]"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-sm bg-[#0D509B] text-white font-semibold text-sm hover:bg-[#176B9A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D509B]"
               >
                 <span>Go to Contact Page</span>
                 <ArrowRight className="w-4 h-4" />
@@ -63,7 +63,7 @@ export const ContactTeaser: React.FC<ContactTeaserProps> = ({ onNavigate }) => {
           {/* Right Column: Contact Details & Office Notices */}
           <div className="lg:col-span-5 p-8 bg-[#F7F8FA] border border-slate-200 rounded-sm space-y-6">
             <div className="text-xs font-mono uppercase tracking-widest text-slate-500 pb-3 border-b border-slate-200 font-bold">
-              Post Supplies & Services Inquiry Desk
+              {COMPANY_CONTACT.name} Inquiry Desk
             </div>
 
             <div className="space-y-4 text-xs font-mono">

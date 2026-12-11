@@ -4,6 +4,7 @@
   --color-navy: #102A43;
   --color-navy-dark: #0A1C2E;
   --color-navy-light: #1A3B5C;
+  --color-brand-blue: #0D509B;
   --color-ocean: #176B9A;
   --color-ocean-dark: #104F73;
   --color-cyan: #49B8D6;
@@ -14,7 +15,8 @@
   --color-yellow-accent: #E8C84A;
   --color-yellow-hover: #D8B739;
   
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -31,6 +33,10 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
 }
 
 /* Custom scrollbar */

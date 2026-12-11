@@ -12,12 +12,9 @@ export const Logo: React.FC<LogoProps> = ({
   showTagline = false,
 }) => {
   /*
-    Official APP Group Logo:
-    - Direct asset imported from client: /app-group-logo.webp
-    - Features the official stylized diagonal "A" with cyan & yellow bars, 
-      dimensional "PP" in dual blue tones, and "POST SUPPLIES & SERVICES" text.
-    - When on dark backgrounds (Hero, Footer), a soft contrast-optimized pill/container
-      ensures maximum clarity and legibility of the blue & cyan tones without distorting the mark.
+    Official APP – BEST SERVICES ASSURED Logo:
+    - Direct asset: /fevicon.webp (2624 x 1626)
+    - Preserves original proportions and colours without distortion or recolouring.
   */
 
   const isLight = variant === 'light';
@@ -25,35 +22,35 @@ export const Logo: React.FC<LogoProps> = ({
   return (
     <div className={`inline-flex items-center gap-3 select-none ${className}`}>
       <div
-        className={`relative flex items-center justify-center rounded-xl transition-all duration-200 ${
+        className={`relative flex items-center justify-center rounded-lg transition-all duration-200 ${
           isLight
-            ? 'bg-white/95 p-1.5 shadow-sm border border-white/80'
+            ? 'bg-white/95 px-2 py-1 shadow-xs border border-white/80'
             : 'p-0.5'
         }`}
       >
         <img
-          src="/app-group-logo.webp"
-          alt="APP Group — Precision Scientific & Laboratory Equipment"
-          className="h-full w-auto max-h-10 sm:max-h-12 object-contain block"
+          src="/fevicon.webp"
+          alt="APP – BEST SERVICES ASSURED"
+          className="h-full w-auto max-h-9 sm:max-h-10 object-contain block"
           loading="eager"
         />
       </div>
 
       {showTagline && (
-        <div className="hidden sm:flex flex-col justify-center leading-none pl-1 border-l border-white/20">
+        <div className="hidden sm:flex flex-col justify-center leading-none pl-2.5 border-l border-white/25">
           <span
-            className={`font-bold text-sm tracking-wide ${
+            className={`font-display font-bold text-xs sm:text-sm tracking-wide ${
               isLight ? 'text-white' : 'text-[#102A43]'
             }`}
           >
-            APP GROUP
+            APP – BEST SERVICES ASSURED
           </span>
           <span
             className={`text-[9px] uppercase tracking-wider font-mono mt-0.5 font-medium ${
-              isLight ? 'text-slate-300' : 'text-slate-500'
+              isLight ? 'text-blue-100/90' : 'text-slate-500'
             }`}
           >
-            Scientific & Laboratory Equipment
+            Analytical Laboratory Equipment
           </span>
         </div>
       )}

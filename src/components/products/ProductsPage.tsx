@@ -173,7 +173,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   onClick={() => setSelectedCategory(cat.slug)}
                   className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-sm transition-all duration-150 flex items-center gap-2 ${
                     isActive
-                      ? 'bg-[#102A43] text-white font-bold shadow-xs'
+                      ? 'bg-[#0D509B] text-white font-bold shadow-xs'
                       : 'bg-white border border-slate-200 text-slate-600 hover:border-[#176B9A] hover:text-[#102A43]'
                   }`}
                   aria-pressed={isActive}
@@ -211,7 +211,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <div className="pt-2">
               <button
                 onClick={clearFilters}
-                className="px-5 py-2.5 rounded-sm bg-[#102A43] text-white text-xs font-mono uppercase tracking-wider font-semibold hover:bg-[#176B9A] transition-colors"
+                className="px-5 py-2.5 rounded-sm bg-[#0D509B] text-white text-xs font-mono uppercase tracking-wider font-semibold hover:bg-[#176B9A] transition-colors"
               >
                 Clear all filters
               </button>
@@ -325,7 +325,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                             e.preventDefault();
                             onNavigate(detailUrl);
                           }}
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#102A43] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors"
+                          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0D509B] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors"
                         >
                           <span>View Full Technical Specifications</span>
                           <ArrowRight className="w-4 h-4" />

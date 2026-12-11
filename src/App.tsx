@@ -4,7 +4,6 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/hero/Hero';
 import { CompanyIntro } from './components/sections/CompanyIntro';
 import { FeaturedProducts } from './components/sections/FeaturedProducts';
-import { ServicesOverview } from './components/sections/ServicesOverview';
 import { AboutPreview } from './components/sections/AboutPreview';
 import { CustomersPreview } from './components/sections/CustomersPreview';
 import { ContactTeaser } from './components/sections/ContactTeaser';
@@ -12,7 +11,6 @@ import { Footer } from './components/Footer';
 import { ProductsPage } from './components/products/ProductsPage';
 import { ProductDetailPage } from './components/products/ProductDetailPage';
 import { AboutPage } from './components/about/AboutPage';
-import { ServicesPage } from './components/services/ServicesPage';
 import { ContactPage } from './components/contact/ContactPage';
 
 export function App() {
@@ -20,8 +18,12 @@ export function App() {
 
   // Handle hash scrolling on homepage mount or route change
   useEffect(() => {
+    if (route.type === 'services') {
+      navigate('/about');
+      return;
+    }
     if (route.type === 'home') {
-      document.title = 'APP Group | Scientific & Laboratory Equipment';
+      document.title = 'APP – BEST SERVICES ASSURED | Analytical Laboratory Equipment';
       if (window.location.hash) {
         const id = window.location.hash.replace('#', '');
         const el = document.getElementById(id);
@@ -62,7 +64,6 @@ export function App() {
             />
             <CompanyIntro />
             <FeaturedProducts onNavigate={navigate} />
-            <ServicesOverview onNavigate={navigate} />
             <AboutPreview onNavigate={navigate} />
             <CustomersPreview />
             <ContactTeaser onNavigate={navigate} />
@@ -71,7 +72,7 @@ export function App() {
 
         {route.type === 'about' && <AboutPage onNavigate={navigate} />}
 
-        {route.type === 'services' && <ServicesPage onNavigate={navigate} />}
+        {route.type === 'services' && <AboutPage onNavigate={navigate} />}
 
         {route.type === 'contact' && <ContactPage onNavigate={navigate} />}
 

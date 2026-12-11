@@ -13,33 +13,27 @@ export const CompanyIntro: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-16 border-b border-slate-200">
           
           <div className="lg:col-span-4 space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#176B9A] font-semibold">
-              <span className="w-2 h-2 rounded-xs bg-[#176B9A]"></span>
-              <span>Organization Profile</span>
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#0D509B] font-semibold">
+              <span className="w-2 h-2 rounded-xs bg-[#0D509B]"></span>
+              <span>APP – BEST SERVICES ASSURED</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#102A43] tracking-tight leading-[1.1]">
-              Analytical precision for demanding scientific environments.
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102A43] tracking-tight leading-[1.1]">
+              Precision in Science. Excellence in Service.
             </h2>
           </div>
 
-          <div className="lg:col-span-8 space-y-6 text-slate-700 text-base sm:text-lg leading-relaxed">
+          <div className="lg:col-span-8 space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed">
             <p className="text-xl sm:text-2xl text-[#102A43] font-medium leading-snug">
-              APP Group (Post Supplies & Services) supplies chromatography, optical detection, and preparative purification instrumentation.
+              Established in 2017, APP – BEST SERVICES ASSURED delivers advanced scientific and analytical laboratory solutions, specialising in chromatography instruments, laboratory equipment, and technical services.
             </p>
 
             <p className="text-slate-600">
-              From analytical HPLC and automated low-pressure flash workstations to compact preparative gradient purifications, our focus is providing dependable instrumentation built to exact engineering specifications.
+              We combine quality products, technical expertise, and a commitment to excellence to support laboratories and industries with precision, performance, and reliability.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-500">
-              <div>
-                <span className="font-bold text-[#102A43]">Equipment Focus:</span> Chromatography & Optical Detection
-              </div>
-              <div className="hidden sm:block text-slate-300">|</div>
-              <div>
-                <span className="font-bold text-[#102A43]">Instrument Manufacturer:</span> ECOM spol. s r.o. (Czech Republic)
-              </div>
+            <div className="pt-2 flex flex-wrap items-center gap-6 text-xs font-mono text-[#0D509B] font-semibold uppercase tracking-wider">
+              <span>Empowering Laboratories. Delivering Excellence.</span>
             </div>
           </div>
         </div>

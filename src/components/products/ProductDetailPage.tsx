@@ -11,12 +11,108 @@ import {
   ShieldCheck,
   Layers,
   HelpCircle,
+  FileText,
+  Download,
+  ExternalLink,
 } from 'lucide-react';
 
 interface ProductDetailPageProps {
   slug: string;
   onNavigate: (url: string) => void;
 }
+
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[#102A43]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={idx}>{part.slice(1, -1)}</em>;
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+const MarkdownDescription: React.FC<{ content: string }> = ({ content }) => {
+  const blocks = content.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+
+  return (
+    <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+      {blocks.map((block, bIdx) => {
+        if (block.startsWith('### ')) {
+          return (
+            <h3 key={bIdx} className="text-base sm:text-lg font-bold text-[#102A43] pt-2">
+              {renderInlineMarkdown(block.slice(4))}
+            </h3>
+          );
+        }
+
+        if (block.startsWith('|') && block.includes('\n|')) {
+          const lines = block.split('\n').filter((l) => l.trim().startsWith('|'));
+          const parseRow = (line: string) =>
+            line
+              .trim()
+              .replace(/^\|/, '')
+              .replace(/\|$/, '')
+              .split('|')
+              .map((c) => c.trim());
+
+          const headers = parseRow(lines[0]);
+          const bodyRows = lines.slice(2).map(parseRow);
+
+          return (
+            <div key={bIdx} className="overflow-x-auto border border-slate-200 rounded-xs my-3">
+              <table className="w-full text-xs text-left border-collapse">
+                <thead className="bg-slate-50 border-b border-slate-200 text-[#102A43] font-mono">
+                  <tr>
+                    {headers.map((h, hIdx) => (
+                      <th key={hIdx} className="px-3 py-2 font-semibold whitespace-nowrap">
+                        {renderInlineMarkdown(h)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {bodyRows.map((row, rIdx) => (
+                    <tr key={rIdx} className="hover:bg-slate-50/50">
+                      {row.map((cell, cIdx) => (
+                        <td key={cIdx} className="px-3 py-2 text-slate-700">
+                          {renderInlineMarkdown(cell)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
+        if (block.split('\n').every((l) => l.trim().startsWith('- '))) {
+          const items = block.split('\n').map((l) => l.trim().slice(2));
+          return (
+            <ul key={bIdx} className="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
+              {items.map((item, iIdx) => (
+                <li key={iIdx}>{renderInlineMarkdown(item)}</li>
+              ))}
+            </ul>
+          );
+        }
+
+        return (
+          <p key={bIdx} className="whitespace-pre-line">
+            {renderInlineMarkdown(block)}
+          </p>
+        );
+      })}
+    </div>
+  );
+};
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   slug,
@@ -52,7 +148,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <div className="pt-4">
             <button
               onClick={() => onNavigate('/products')}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#102A43] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#0D509B] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Return to Equipment Catalogue</span>
@@ -234,7 +330,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 System Architecture & Overview
               </h2>
               <div className="text-sm text-slate-700 leading-relaxed space-y-3 font-sans">
-                <p>{product.fullDescription}</p>
+                <MarkdownDescription content={product.fullDescription} />
               </div>
             </div>
 
@@ -269,7 +365,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </div>
             )}
 
-            {/* Verified Technical Specifications Table (Grouped by Fluidics, Optics, Injection, etc.) */}
+            {/* Verified Technical Specifications Table (only when explicitly present) */}
+            {product.specs && product.specs.length > 0 && (
             <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                 <div className="flex items-center gap-2">
@@ -303,6 +400,57 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 ))}
               </div>
             </div>
+            )}
+
+            {/* Hosted Product PDFs & Technical Documentation */}
+            {product.documents && product.documents.length > 0 && (
+              <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                  <div className="flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-[#0D509B]" />
+                    <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#102A43]">
+                      Technical Documentation & PDFs
+                    </h2>
+                  </div>
+                  <span className="text-[11px] font-mono text-slate-400">
+                    {product.documents.length} {product.documents.length === 1 ? 'Document' : 'Documents'}
+                  </span>
+                </div>
+
+                <ul className="divide-y divide-slate-100">
+                  {product.documents.map((doc, dIdx) => (
+                    <li key={dIdx} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="space-y-0.5">
+                        <div className="text-sm font-semibold text-[#102A43]">{doc.title}</div>
+                        <div className="text-[11px] font-mono text-slate-500">
+                          {doc.filename}
+                          {doc.pages ? ` • ${doc.pages} pages` : ''}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <a
+                          href={doc.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-[#0D509B] text-white text-xs font-mono font-semibold hover:bg-[#176B9A] transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Open PDF</span>
+                        </a>
+                        <a
+                          href={doc.url}
+                          download={doc.filename}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-slate-300 bg-white text-[#102A43] text-xs font-mono font-semibold hover:bg-slate-50 transition-colors"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>Download PDF</span>
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Bottom Support Banner */}
             <div className="p-8 bg-[#102A43] text-white rounded-sm space-y-3">

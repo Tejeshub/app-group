@@ -83,7 +83,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
 
         {/* Product Showcase Sections */}
         <div className="space-y-24">
-          {PRODUCTS_CATALOGUE.map((product, pIdx) => {
+          {PRODUCTS_CATALOGUE.slice(0, 4).map((product, pIdx) => {
             const isVisible = inViewMap[product.id] || false;
             const features = product.features || [];
             const detailUrl = `/products/${product.slug}`;
@@ -336,7 +336,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                             e.preventDefault();
                             handleProductClick(product);
                           }}
-                          className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-[#102A43] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors shadow-xs"
+                          className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 bg-[#0D509B] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors shadow-xs"
                         >
                           <span>View Full Technical Specifications</span>
                           <ArrowRight className="w-4 h-4" />

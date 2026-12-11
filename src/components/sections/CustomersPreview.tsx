@@ -1,66 +1,66 @@
 import React from 'react';
 
-export const CustomersPreview: React.FC = () => {
-  // Verified sectors served by APP Group equipment
-  const sectors = [
-    {
-      code: 'SEC-01',
-      title: 'Pharmaceutical & Drug Discovery',
-      detail: 'Analytical purity verification, API characterization & stability assays',
-    },
-    {
-      code: 'SEC-02',
-      title: 'Academic & University Research',
-      detail: 'Synthetic chemistry laboratories, bio-organic research & peptide isolation',
-    },
-    {
-      code: 'SEC-03',
-      title: 'Chemical & Polymer Synthesis',
-      detail: 'Reaction monitoring, molecular weight distribution & process scale-up',
-    },
-    {
-      code: 'SEC-04',
-      title: 'Environmental & Water Quality',
-      detail: 'Trace pollutant profiling, pesticide screening & effluent testing',
-    },
-    {
-      code: 'SEC-05',
-      title: 'Food & Agricultural Testing',
-      detail: 'Nutritional analysis, quality control & residual contaminant assays',
-    },
-  ];
+interface CustomerItem {
+  name: string;
+  logoUrl?: string;
+  sourceUrl?: string;
+}
 
+/**
+ * Official Customer List for APP – BEST SERVICES ASSURED.
+ * Note: Per brand guidelines, only authentic official logos from each organisation's
+ * official website/brand resources may be used. Where an official logo asset is not
+ * locally verified, a clean typographic wordmark is rendered.
+ */
+const OFFICIAL_CUSTOMERS: CustomerItem[] = [
+  { name: 'PIRAMAL PHARMA LTD' },
+  { name: 'BIOCON LTD' },
+  { name: 'USV Private Limited' },
+  { name: 'CONCORD BIOTECH LIMITED' },
+  { name: 'SUN PHARMACEUTICAL INDUSTRIES LTD' },
+  { name: 'Polypeptide Laboratories Pvt. Ltd' },
+  { name: 'CIPLA LIMITED' },
+  { name: 'Indian Institute of Technology Bombay (POWAI)' },
+];
+
+export const CustomersPreview: React.FC = () => {
   return (
     <section
-      className="py-16 lg:py-20 bg-[#F7F8FA] border-b border-slate-200"
-      aria-label="Target Laboratory Sectors"
+      id="customers"
+      className="py-16 lg:py-24 bg-white border-b border-slate-200"
+      aria-label="Our Customers"
     >
-      <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-slate-300 gap-4">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#176B9A] font-bold">
-            Target Laboratory Sectors
-          </span>
-          <span className="text-xs font-mono text-slate-500">
-            Field Applications for HPLC, Flash & Preparative Instrumentation
-          </span>
+      <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#0D509B] font-semibold">
+              <span className="w-2 h-2 rounded-xs bg-[#0D509B]" />
+              <span>Our Customers</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#102A43] tracking-tight">
+              Trusted by leading pharmaceutical, biotech & research institutions.
+            </h2>
+          </div>
         </div>
 
-        {/* Industrial Index Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {sectors.map((sec) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {OFFICIAL_CUSTOMERS.map((customer) => (
             <div
-              key={sec.code}
-              className="p-5 bg-white border border-slate-200 rounded-sm space-y-2 hover:border-[#176B9A] transition-colors"
+              key={customer.name}
+              className="flex items-center justify-center min-h-[104px] p-6 bg-[#F7F8FA] border border-slate-200 rounded-sm text-center hover:border-[#0D509B]/50 transition-colors"
             >
-              <div className="font-mono text-[11px] text-[#176B9A] font-bold">
-                {sec.code}
-              </div>
-              <h3 className="font-bold text-sm text-[#102A43] leading-snug">
-                {sec.title}
-              </h3>
-              <p className="text-[11px] text-slate-500 font-sans leading-relaxed">
-                {sec.detail}
-              </p>
+              {customer.logoUrl ? (
+                <img
+                  src={customer.logoUrl}
+                  alt={customer.name}
+                  className="max-h-12 w-auto object-contain"
+                  loading="lazy"
+                />
+              ) : (
+                <span className="font-display font-semibold text-sm sm:text-base text-[#102A43] tracking-tight leading-snug">
+                  {customer.name}
+                </span>
+              )}
             </div>
           ))}
         </div>

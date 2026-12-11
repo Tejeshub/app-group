@@ -26,7 +26,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Products', href: '/products' },
-    { label: 'Services', href: '/services' },
     { label: 'Contact', href: '/contact' },
   ];
 
@@ -44,10 +43,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
     <>
       <header
         role="banner"
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-[#0D509B] ${
           isScrolled || !isHomePage
-            ? 'bg-[#0A1C2E]/95 backdrop-blur-md border-b border-[#176B9A]/30 py-3 shadow-md shadow-black/10'
-            : 'bg-[#0A1C2E]/70 backdrop-blur-sm border-b border-white/10 py-4'
+            ? 'border-b border-white/20 py-2.5 shadow-md shadow-black/15'
+            : 'border-b border-white/15 py-3'
         }`}
       >
         <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -59,10 +58,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
               if (onNavigate) onNavigate('/');
               else window.location.href = '/';
             }}
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#49B8D6] rounded"
-            aria-label="APP Group — Back to Home"
+            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A] rounded"
+            aria-label="APP – BEST SERVICES ASSURED — Back to Home"
           >
-            <Logo className="h-8 sm:h-9" variant="light" showTagline={true} />
+            <Logo className="h-9 sm:h-10" variant="light" showTagline={true} />
           </a>
 
           {/* Desktop Navigation Links */}
@@ -84,8 +83,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
                       }}
                       className={`px-3.5 py-1.5 text-xs lg:text-sm font-medium tracking-wide transition-colors duration-150 rounded ${
                         isActive
-                          ? 'text-[#49B8D6] bg-white/10 font-semibold'
-                          : 'text-slate-300 hover:text-white hover:bg-white/5'
+                          ? 'text-white bg-white/20 font-semibold'
+                          : 'text-blue-100 hover:text-white hover:bg-white/10'
                       }`}
                     >
                       {item.label}
