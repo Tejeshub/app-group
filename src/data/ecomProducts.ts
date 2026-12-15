@@ -1196,5 +1196,27 @@ export const ECOM_PRODUCTS: Product[] = [
     "sourceUrl": "https://www.ecomsro.com/systems/compact-preparative",
     "canonicalUrl": "https://www.ecomsro.com/products/systems/compact-preparative/",
     "featured": false
+  },
+  {
+    "id": "ecom-deuterium-lamp",
+    "slug": "ecom-deuterium-lamp",
+    "modelCode": "ECOM-28",
+    "name": "Deuterium Lamp",
+    "category": "OTHERS",
+    "categorySlug": "others",
+    "manufacturer": "ECOM spol. s r.o.",
+    "tagline": "OTHERS — Deuterium Lamp",
+    "shortDescription": "Deuterium lamp is precisely adjusted into a special bracket which enables easy lamp exchange.\nThe lamp is equipped with a chip which is used for lamp diagnostics. Make sure for which unit will the lamp be used.",
+    "fullDescription": "Deuterium lamp is precisely adjusted into a special bracket which enables easy lamp exchange.\nThe lamp is equipped with a chip which is used for lamp diagnostics. Make sure for which unit will the lamp be used.\n\n**Specifications:**",
+    "image": "/products/ecom/others/deuterium-lamp__1531292893_lamp-mdta1100.1350x1202.webp",
+    "galleryImages": [
+      "/products/ecom/others/deuterium-lamp__1531292893_lamp-mdta1100.1350x1202.webp"
+    ],
+    "specs": [],
+    "modules": [],
+    "documents": [],
+    "sourceUrl": "https://www.ecomsro.com/products/spare-parts-for-instruments/lamps/deuterium-lamp/",
+    "canonicalUrl": "https://www.ecomsro.com/products/spare-parts-for-instruments/lamps/deuterium-lamp/",
+    "featured": false
   }
 ];

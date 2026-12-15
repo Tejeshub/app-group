@@ -55,8 +55,9 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         (s) => s.label.toLowerCase().includes(q) || s.value.toLowerCase().includes(q)
       );
       const inModules = product.modules.some((m) => m.toLowerCase().includes(q));
+      const inDescription = product.fullDescription.toLowerCase().includes(q);
 
-      return inName || inModel || inCategory || inManufacturer || inSpecs || inModules;
+      return inName || inModel || inCategory || inManufacturer || inSpecs || inModules || inDescription;
     });
   }, [selectedCategory, searchQuery]);
 

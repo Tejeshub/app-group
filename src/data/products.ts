@@ -70,6 +70,7 @@ const ECOM_CATEGORY_DEFS: { slug: string; name: string; description: string }[] 
   { slug: 'ecomac-software', name: 'ECOMAC SOFTWARE', description: 'ECOMAC unit control and data collection software.' },
   { slug: 'clarity', name: 'CLARITY', description: 'Clarity chromatography software modules.' },
   { slug: 'preparative-columns', name: 'PREPARATIVE COLUMNS', description: 'Compact preparative systems and columns.' },
+  { slug: 'others', name: 'OTHERS', description: 'Spare parts, lamps, and other laboratory accessories.' },
 ];
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
