@@ -6,6 +6,33 @@ interface FeaturedProductsProps {
   onNavigate?: (url: string) => void;
 }
 
+function getHomepageSpecs(product: Product): { label: string; value: string }[] {
+  if (product.specs && product.specs.length > 0) {
+    return product.specs;
+  }
+  const extracted: { label: string; value: string }[] = [];
+  const lines = (product.fullDescription || '').split('\n');
+  for (const raw of lines) {
+    const line = raw.trim();
+    // Parse Markdown table rows (skip header separator)
+    if (line.startsWith('|') && !line.includes('---')) {
+      const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.replace(/\*\*/g, '').trim());
+      if (cells.length >= 3 && cells[0] && cells[1] && !/^pcs$/i.test(cells[0])) {
+        extracted.push({ label: cells[2] || `Item ${cells[0]}`, value: cells[1] });
+      } else if (cells.length === 2 && cells[0] && cells[1] && !/^parameter$/i.test(cells[0])) {
+        extracted.push({ label: cells[0], value: cells[1] });
+      }
+    } else {
+      const m = line.replace(/^[-•]\s*/, '').replace(/\*\*/g, '').match(/^([A-Za-z0-9\s/\-().]{3,40}?)\s*[:–]\s+(.{2,90})$/);
+      if (m && !m[1].toLowerCase().startsWith('note')) {
+        extracted.push({ label: m[1].trim(), value: m[2].trim() });
+      }
+    }
+    if (extracted.length >= 6) break;
+  }
+  return extracted;
+}
+
 export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
   onNavigate,
 }) => {
@@ -134,7 +161,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                   - Left: Perfectly proportioned hardware diagram (h-[440px] - h-[480px]) with leaders extending to clean floating callouts
                   - Right: Full engineering specifications & modules fitting naturally without vertical gaps
                 */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-white p-6 sm:p-8 rounded-sm border border-slate-200 shadow-xs">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-sm border border-slate-200 shadow-xs">
                   
                   {/* Left Column (7 cols on lg, 6 cols on xl): Hardware Diagram with External Callouts */}
                   <div className="lg:col-span-7 xl:col-span-6 relative h-[420px] sm:h-[480px] w-full flex items-center justify-center p-4 sm:p-6 bg-slate-50/70 border border-slate-200/80 rounded-sm overflow-hidden select-none">
@@ -291,7 +318,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                   </div>
 
                   {/* Right Column (5 cols on lg, 6 cols on xl): Well-proportioned Specs & Hardware Details */}
-                  <div className="lg:col-span-5 xl:col-span-6 flex flex-col justify-between space-y-5">
+                  <div className="lg:col-span-5 xl:col-span-6 flex flex-col space-y-5">
                     {/* Operational Engineering Parameters */}
                     <div className="bg-[#F7F8FA] border border-slate-200 rounded-xs p-4 sm:p-5 space-y-3">
                       <div className="flex items-center justify-between pb-2 border-b border-slate-200 text-xs font-mono uppercase tracking-wider text-[#102A43] font-bold">
@@ -303,7 +330,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                       </div>
 
                       <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
-                        {product.specs.map((spec, sIdx) => (
+                        {getHomepageSpecs(product).map((spec, sIdx) => (
                           <div key={sIdx} className="flex flex-col py-0.5 border-b border-slate-200/50 last:border-none">
                             <dt className="text-slate-500 font-mono text-[10px] uppercase tracking-wide">{spec.label}</dt>
                             <dd className="font-semibold text-[#102A43] font-sans mt-0.5 leading-snug">{spec.value}</dd>

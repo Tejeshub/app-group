@@ -144,10 +144,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         */}
         <div className="relative pt-12 pb-8 flex flex-col items-center justify-center select-none overflow-hidden">
           <div 
-            className="text-[13vw] lg:text-[11vw] font-black tracking-tighter leading-none font-mono text-center bg-gradient-to-b from-white/20 via-white/10 to-transparent bg-clip-text text-transparent hover:from-white/30 transition-all duration-700"
+            className="text-[5.2vw] sm:text-[5.4vw] lg:text-[5.5vw] whitespace-nowrap font-black tracking-tighter leading-none font-mono text-center bg-gradient-to-b from-white/20 via-white/10 to-transparent bg-clip-text text-transparent hover:from-white/30 transition-all duration-700"
             aria-hidden="true"
           >
-            APP GROUP
+            APP - BEST SERVICE ASSURED
           </div>
         </div>
 

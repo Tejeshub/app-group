@@ -21,24 +21,24 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] lg:min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0A1C2E] text-white pt-24 sm:pt-28 pb-12 px-3 sm:px-6 lg:px-8"
+      className="relative min-h-[92vh] lg:min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0D509B] text-white pt-24 sm:pt-28 pb-12 px-3 sm:px-6 lg:px-8"
       aria-label="Scientific Equipment Introduction"
     >
       {/* 
         Bayer-ordered Dither Grid Background:
         Lightweight HTML5 canvas with sinusoidal palette motion
       */}
-      <div className="absolute inset-0 opacity-75 mix-blend-screen pointer-events-none">
+      <div className="absolute inset-0 opacity-85 mix-blend-screen pointer-events-none">
         <DitherGridCanvas interactive={true} />
       </div>
 
       {/* Atmospheric grading for crisp typography contrast */}
       <div 
-        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0A1C2E]/90 via-[#0A1C2E]/50 to-[#0A1C2E]"
+        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0D509B]/70 via-[#176B9A]/35 to-[#0D509B]/80"
         aria-hidden="true"
       />
       <div 
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_80%_20%,transparent_40%,#0A1C2E_90%)] opacity-80"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_80%_20%,transparent_45%,#0D509B_95%)] opacity-60"
         aria-hidden="true"
       />
 
