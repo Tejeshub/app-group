@@ -1,5 +1,6 @@
 import React from 'react';
 import { Logo } from './common/Logo';
+import { DitherGridCanvas } from './hero/DitherGridCanvas';
 import { COMPANY_CONTACT } from '../data/company';
 import { Mail, Phone, MapPin, ArrowUp, ExternalLink } from 'lucide-react';
 
@@ -28,6 +29,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       className="relative bg-[#0D509B] text-white overflow-hidden pt-20 pb-12 border-t border-white/20"
       aria-label="Site Footer"
     >
+      {/* Matching Homepage Dither Grid Background */}
+      <div className="absolute inset-0 opacity-75 mix-blend-screen pointer-events-none">
+        <DitherGridCanvas interactive={true} />
+      </div>
+      <div
+        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0D509B]/80 via-[#176B9A]/40 to-[#0D509B]/90"
+        aria-hidden="true"
+      />
       {/* 
         Subtle Illumination Beam Effect (Beam Wordmark Footer reference)
         Slow, elegant radial illumination with controlled cyan/blue grading
