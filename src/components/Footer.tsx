@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   return (
     <footer
-      className="relative bg-[#0A1C2E] text-white overflow-hidden pt-20 pb-12 border-t border-[#176B9A]/30"
+      className="relative bg-[#0D509B] text-white overflow-hidden pt-20 pb-12 border-t border-white/20"
       aria-label="Site Footer"
     >
       {/* 
@@ -144,7 +144,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         */}
         <div className="relative pt-12 pb-8 flex flex-col items-center justify-center select-none overflow-hidden">
           <div 
-            className="text-[5.2vw] sm:text-[5.4vw] lg:text-[5.5vw] whitespace-nowrap font-black tracking-tighter leading-none font-mono text-center bg-gradient-to-b from-white/20 via-white/10 to-transparent bg-clip-text text-transparent hover:from-white/30 transition-all duration-700"
+            className="text-[5.2vw] sm:text-[5.4vw] lg:text-[5.5vw] whitespace-nowrap font-black tracking-tighter leading-none font-mono text-center bg-gradient-to-b from-white/45 via-white/25 to-white/10 bg-clip-text text-transparent hover:from-white/60 transition-all duration-700"
             aria-hidden="true"
           >
             APP - BEST SERVICE ASSURED
