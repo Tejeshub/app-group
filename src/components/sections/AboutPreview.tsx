@@ -63,15 +63,15 @@ export const AboutPreview: React.FC<AboutPreviewProps> = ({ onNavigate }) => {
               <span>About APP – BEST SERVICES ASSURED</span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#102A43] leading-[1.12]">
+            <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-5xl font-bold tracking-tight text-[#102A43] leading-[1.12]">
               Precision in Science. Excellence in Service.
             </h2>
 
-            <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
+            <p className="font-['Inter',sans-serif] font-normal text-slate-700 text-base sm:text-lg leading-relaxed">
               Established in 2017, APP – BEST SERVICES ASSURED delivers advanced scientific and analytical laboratory solutions, specialising in chromatography instruments, laboratory equipment, and technical services.
             </p>
 
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p className="font-['Inter',sans-serif] font-normal text-slate-600 text-sm sm:text-base leading-relaxed">
               We combine quality products, technical expertise, and a commitment to excellence to support laboratories and industries with precision, performance, and reliability. Empowering Laboratories. Delivering Excellence.
             </p>
 

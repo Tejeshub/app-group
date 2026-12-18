@@ -1,16 +1,119 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { DitherGridCanvas } from './DitherGridCanvas';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { PRODUCTS_CATALOGUE } from '../../data/products';
 
 interface HeroProps {
   onExploreProducts?: () => void;
   onContact?: () => void;
+  onSelectProduct?: (slug: string) => void;
 }
+
+interface CarouselItem {
+  slug: string;
+  name: string;
+  image: string;
+  specLabel: string;
+  specValue: string;
+}
+
+function extractKeySpec(fullDescription: string, category: string): { label: string; value: string } {
+  const pressureMatch = fullDescription.match(/(\d+(?:\.\d+)?\s*MPa|\d+\s*bar)/i);
+  const flowMatch = fullDescription.match(/(\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?\s*ml\/min)/i);
+  const waveMatch = fullDescription.match(/(\d{3}\s*[-–]\s*\d{3}\s*nm)/i);
+  const tempMatch = fullDescription.match(/(ambient[^.\n]*?\d+\s*°C)/i);
+
+  if (pressureMatch && flowMatch) {
+    return { label: 'Flow / Pressure', value: `${flowMatch[1]} • ${pressureMatch[1]}` };
+  }
+  if (waveMatch) {
+    return { label: 'Wavelength', value: waveMatch[1] };
+  }
+  if (pressureMatch) {
+    return { label: 'Max Pressure', value: pressureMatch[1] };
+  }
+  if (flowMatch) {
+    return { label: 'Flow Rate', value: flowMatch[1] };
+  }
+  if (tempMatch) {
+    return { label: 'Temperature', value: tempMatch[1] };
+  }
+  return { label: 'Category', value: category };
+}
+
+const HERO_PRODUCTS: CarouselItem[] = [0, 1, 2, 4, 10, 22]
+  .map((idx) => PRODUCTS_CATALOGUE[idx])
+  .filter(Boolean)
+  .map((p) => {
+    const spec = extractKeySpec(p.fullDescription, p.category);
+    return {
+      slug: p.slug,
+      name: p.name,
+      image: p.image,
+      specLabel: spec.label,
+      specValue: spec.value,
+    };
+  });
 
 export const Hero: React.FC<HeroProps> = ({
   onExploreProducts,
   onContact,
+  onSelectProduct,
 }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const dragStartX = useRef<number | null>(null);
+
+  const count = HERO_PRODUCTS.length;
+
+  useEffect(() => {
+    if (isPaused || count <= 1) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [isPaused, count]);
+
+  const handlePrev = () => {
+    setIsPaused(true);
+    setActiveIndex((prev) => (prev - 1 + count) % count);
+  };
+
+  const handleNext = () => {
+    setIsPaused(true);
+    setActiveIndex((prev) => (prev + 1) % count);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    dragStartX.current = e.clientX;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (dragStartX.current === null) return;
+    const delta = e.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (Math.abs(delta) > 40) {
+      if (delta < 0) handleNext();
+      else handlePrev();
+    }
+  };
+
+  const handleCardClick = (offset: number, slug: string) => {
+    if (offset === 0) {
+      if (onSelectProduct) {
+        onSelectProduct(slug);
+      } else {
+        window.location.href = `/products/${slug}`;
+      }
+    } else {
+      setIsPaused(true);
+      setActiveIndex((activeIndex + offset) % count);
+    }
+  };
+
   const handleScrollToNext = () => {
     const nextSection = document.getElementById('about');
     if (nextSection) {
@@ -21,53 +124,47 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] lg:min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0D509B] text-white pt-24 sm:pt-28 pb-12 px-3 sm:px-6 lg:px-8"
+      className="relative min-h-[92vh] lg:min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0D509B] text-white pt-24 sm:pt-28 pb-10 px-4 sm:px-6 lg:px-[5%]"
       aria-label="Scientific Equipment Introduction"
     >
-      {/* 
-        Bayer-ordered Dither Grid Background:
-        Lightweight HTML5 canvas with sinusoidal palette motion
-      */}
+      {/* Bayer-ordered Dither Grid Background */}
       <div className="absolute inset-0 opacity-85 mix-blend-screen pointer-events-none">
         <DitherGridCanvas interactive={true} />
       </div>
 
       {/* Atmospheric grading for crisp typography contrast */}
-      <div 
+      <div
         className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0D509B]/70 via-[#176B9A]/35 to-[#0D509B]/80"
         aria-hidden="true"
       />
-      <div 
+      <div
         className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_80%_20%,transparent_45%,#0D509B_95%)] opacity-60"
         aria-hidden="true"
       />
 
-      {/* Main Hero Container with Wide Editorial Architecture */}
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto my-auto py-8 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
-          
-          {/* Left Column: Bold Typography & Main Narrative */}
-          <div className="lg:col-span-10 space-y-6 lg:space-y-8">
-            {/* Technical Sub-heading Line */}
-            <div className="inline-flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-[#7FC6E6]">
-              <span className="w-2 h-2 rounded-xs bg-[#E8C84A]" />
-              <span>Analytical Laboratory Equipment</span>
-              <span className="text-white/30 hidden sm:inline">|</span>
-              <span className="text-slate-300 hidden sm:inline">APP – BEST SERVICES ASSURED</span>
+      {/* Main 45/55 Split Hero Container */}
+      <div className="relative z-10 w-full max-w-[1720px] mx-auto my-auto py-4 lg:py-8">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-6">
+          {/* Left Side (45%): Typography & CTAs */}
+          <div className="w-full lg:w-[45%] flex flex-col items-start">
+            {/* Eyebrow Pill */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-sm font-mono tracking-widest uppercase text-white mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#E8C84A]" />
+              <span>APP – BEST SERVICES ASSURED</span>
             </div>
 
             {/* Main Editorial Headline */}
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.02] text-balance">
-              Precision chromatography & laboratory systems.
+            <h1 className="font-['Manrope',sans-serif] text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-[-0.02em] leading-[1.06] text-white">
+              Precision chromatography &amp; laboratory systems.
             </h1>
 
-            {/* Sub-narrative */}
-            <p className="text-base sm:text-lg md:text-xl text-slate-200 max-w-2xl font-normal leading-relaxed text-balance">
-              APP – BEST SERVICES ASSURED delivers advanced scientific and analytical laboratory solutions, specialising in chromatography instruments, laboratory equipment, and technical services.
+            {/* Subtext */}
+            <p className="font-['Inter',sans-serif] mt-6 text-lg lg:text-xl text-slate-200 max-w-[600px] font-normal leading-relaxed">
+              Delivering advanced scientific solutions, chromatography instruments, and technical services with certified precision.
             </p>
 
             {/* Primary & Secondary Action CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
               <a
                 href="#products"
                 onClick={(e) => {
@@ -75,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({
                   if (onExploreProducts) onExploreProducts();
                   else document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-sm bg-[#0D509B] text-white font-semibold text-sm hover:bg-[#176B9A] transition-all duration-150 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A]"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-sm bg-[#0D509B] border border-white/25 text-white font-semibold text-base hover:bg-[#176B9A] transition-all duration-150 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A]"
               >
                 <span>Explore Verified Equipment</span>
                 <ArrowRight className="w-4 h-4" />
@@ -88,17 +185,174 @@ export const Hero: React.FC<HeroProps> = ({
                   if (onContact) onContact();
                   else document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm border border-white/25 bg-white/10 text-white font-medium text-sm hover:bg-white/20 hover:border-white/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm border border-white/25 bg-white/10 text-white font-medium text-base hover:bg-white/20 hover:border-white/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span>Contact Us</span>
               </a>
+            </div>
+
+            {/* Trust Line */}
+            <p className="mt-6 text-sm font-mono text-blue-100/90 tracking-wide">
+              ✓ Authorized Distributor • Certified Calibration • 24/7 Support
+            </p>
+          </div>
+
+          {/* Right Side (55%): Interactive Frosted-Glass Fanned Card Carousel */}
+          <div
+            className="w-full lg:w-[55%] flex flex-col items-center lg:pr-24 xl:pr-32 justify-center relative"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {/* Subtle Ambient Backdrop Accent for Frosted Glass Depth */}
+            <div
+              className="absolute w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-full bg-sky-300/20 blur-3xl pointer-events-none"
+              aria-hidden="true"
+            />
+
+            {/* 3-Card Visible Fanned Deck (Large Portrait Proportions) */}
+            <div
+              className="relative w-[320px] sm:w-[380px] lg:w-[380px] xl:w-[420px] h-[420px] sm:h-[470px] xl:h-[510px] flex items-center justify-center touch-pan-y select-none"
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+            >
+              {HERO_PRODUCTS.map((item, idx) => {
+                const offset = (idx - activeIndex + count) % count;
+                if (offset > 2) return null;
+
+                const isActive = offset === 0;
+                const transformStyle =
+                  offset === 0
+                    ? 'translateX(0%) translateY(0%) rotate(0deg) scale(1)'
+                    : offset === 1
+                    ? 'translateX(34%) translateY(5%) rotate(4deg) scale(0.88)'
+                    : 'translateX(62%) translateY(10%) rotate(8deg) scale(0.76)';
+
+                const zIndex = offset === 0 ? 30 : offset === 1 ? 20 : 10;
+                const cardSurface = isActive
+                  ? 'bg-gradient-to-b from-[#176B9A]/50 via-[#0D509B]/65 to-[#0B2351]/80 backdrop-blur-xl border border-white/35 shadow-[0_24px_60px_rgba(4,15,40,0.45)] opacity-100'
+                  : offset === 1
+                  ? 'bg-[#104F73]/40 backdrop-blur-md border border-white/25 opacity-75 hover:opacity-90'
+                  : 'bg-[#0D509B]/35 backdrop-blur-md border border-white/20 opacity-50 hover:opacity-70';
+
+                return (
+                  <div
+                    key={item.slug}
+                    onClick={() => handleCardClick(offset, item.slug)}
+                    style={{
+                      transform: transformStyle,
+                      zIndex,
+                      transition: 'all 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
+                    className={`absolute inset-0 rounded-3xl p-5 flex flex-col justify-between gap-3 cursor-pointer overflow-hidden ${cardSurface}`}
+                    role="button"
+                    tabIndex={isActive ? 0 : -1}
+                    aria-label={isActive ? `View ${item.name} details` : `Select ${item.name}`}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleCardClick(offset, item.slug);
+                      }
+                    }}
+                  >
+                    {/* Seamless Product Image Container */}
+                    <div className="relative flex-1 min-h-0 w-full rounded-2xl bg-white/95 p-4 shadow-inner flex items-center justify-center overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-contain mix-blend-multiply pointer-events-none"
+                        loading="eager"
+                      />
+                    </div>
+
+                    {/* Integrated Glass Footer inside Card */}
+                    <div className="flex items-end justify-between gap-3 pt-1">
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-sky-200/85">
+                          Verified Instrument
+                        </div>
+                        <div className="font-['Manrope',sans-serif] text-lg font-semibold text-white leading-snug line-clamp-2">
+                          {item.name}
+                        </div>
+                      </div>
+
+                      {/* Floating Circular Gauge Spec Card */}
+                      <div className="shrink-0 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-3 py-2 flex flex-col items-center justify-center text-center min-w-[92px]">
+                        <div className="relative w-12 h-7 flex items-end justify-center mb-0.5">
+                          <svg viewBox="0 0 48 26" className="w-full h-full overflow-visible" aria-hidden="true">
+                            <path
+                              d="M 4 24 A 20 20 0 0 1 44 24"
+                              fill="none"
+                              stroke="rgba(255,255,255,0.2)"
+                              strokeWidth="3.5"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M 4 24 A 20 20 0 0 1 38 10"
+                              fill="none"
+                              stroke="#7FC6E6"
+                              strokeWidth="3.5"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                        </div>
+                        <div className="text-[11px] font-mono font-bold text-white leading-tight whitespace-nowrap">
+                          {item.specValue}
+                        </div>
+                        <div className="text-[9px] font-mono uppercase tracking-wider text-sky-200/80 mt-0.5">
+                          {item.specLabel}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Navigation Controls: < • • • > */}
+            <div className="mt-5 flex items-center justify-center gap-5 z-20">
+              <button
+                type="button"
+                onClick={handlePrev}
+                className="w-11 h-11 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                aria-label="Previous product"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center gap-2.5">
+                {HERO_PRODUCTS.map((item, idx) => (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    onClick={() => {
+                      setIsPaused(true);
+                      setActiveIndex(idx);
+                    }}
+                    aria-label={`Go to ${item.name}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === activeIndex
+                        ? 'w-10 bg-sky-300'
+                        : 'w-4 bg-white/30 hover:bg-white/55'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                className="w-11 h-11 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                aria-label="Next product"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
         </div>
       </div>
 
       {/* Hero Bottom Bar with Scroll Link */}
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400">
+      <div className="relative z-10 w-full max-w-[1720px] mx-auto pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-300">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 bg-[#49B8D6] rounded-full animate-pulse" />
           <span>APP – BEST SERVICES ASSURED • Analytical Laboratory Equipment</span>
@@ -106,7 +360,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         <button
           onClick={handleScrollToNext}
-          className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors focus:outline-none"
+          className="inline-flex items-center gap-2 text-slate-200 hover:text-white transition-colors focus:outline-none"
           aria-label="Scroll to company introduction"
         >
           <span className="hidden sm:inline uppercase tracking-wider text-[11px]">System Overview</span>

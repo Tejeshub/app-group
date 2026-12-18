@@ -18,17 +18,17 @@ export const CompanyIntro: React.FC = () => {
               <span>APP – BEST SERVICES ASSURED</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102A43] tracking-tight leading-[1.1]">
+            <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102A43] tracking-tight leading-[1.1]">
               Precision in Science. Excellence in Service.
             </h2>
           </div>
 
-          <div className="lg:col-span-8 space-y-5 text-slate-700 text-base sm:text-lg leading-relaxed">
+          <div className="lg:col-span-8 space-y-5 font-['Inter',sans-serif] text-slate-700 text-base sm:text-lg leading-relaxed">
             <p className="text-xl sm:text-2xl text-[#102A43] font-medium leading-snug">
               Established in 2017, APP – BEST SERVICES ASSURED delivers advanced scientific and analytical laboratory solutions, specialising in chromatography instruments, laboratory equipment, and technical services.
             </p>
 
-            <p className="text-slate-600">
+            <p className="text-slate-600 font-normal">
               We combine quality products, technical expertise, and a commitment to excellence to support laboratories and industries with precision, performance, and reliability.
             </p>
 

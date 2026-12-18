@@ -37,7 +37,7 @@ export const CustomersPreview: React.FC = () => {
               <span className="w-2 h-2 rounded-xs bg-[#0D509B]" />
               <span>Our Customers</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#102A43] tracking-tight">
+            <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl font-bold text-[#102A43] tracking-tight">
               Trusted by leading pharmaceutical, biotech & research institutions.
             </h2>
           </div>

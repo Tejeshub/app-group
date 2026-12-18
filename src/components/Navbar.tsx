@@ -43,13 +43,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
     <>
       <header
         role="banner"
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-[#0D509B] ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-[#0D509B] min-h-[70px] flex items-center ${
           isScrolled || !isHomePage
             ? 'border-b border-white/20 py-2.5 shadow-md shadow-black/15'
             : 'border-b border-white/15 py-3'
         }`}
       >
-        <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-[5%] flex items-center justify-between">
           {/* Brand Logo & Wordmark */}
           <a
             href="/"
@@ -61,12 +61,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
             className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A] rounded"
             aria-label="APP – BEST SERVICES ASSURED — Back to Home"
           >
-            <Logo className="h-9 sm:h-10" variant="light" showTagline={true} />
+            <Logo className="h-10 sm:h-11" variant="light" showTagline={true} />
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-1 lg:gap-2">
-            <ul className="flex items-center gap-1">
+          <nav aria-label="Main Navigation" className="hidden md:flex items-center gap-2 lg:gap-4">
+            <ul className="flex items-center gap-2 lg:gap-3">
               {navItems.map((item) => {
                 const isActive =
                   item.href === '/'
@@ -81,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
                         e.preventDefault();
                         handleLinkClick(item);
                       }}
-                      className={`px-3.5 py-1.5 text-xs lg:text-sm font-medium tracking-wide transition-colors duration-150 rounded ${
+                      className={`font-['Inter',sans-serif] font-medium px-3.5 py-1.5 text-xs lg:text-sm tracking-wide transition-colors duration-150 rounded ${
                         isActive
                           ? 'text-white bg-white/20 font-semibold'
                           : 'text-blue-100 hover:text-white hover:bg-white/10'

@@ -61,6 +61,7 @@ export function App() {
             <Hero
               onExploreProducts={() => navigate('/products')}
               onContact={() => navigate('/contact')}
+              onSelectProduct={(slug) => navigate(`/products/${slug}`)}
             />
             <CompanyIntro />
             <FeaturedProducts onNavigate={navigate} />

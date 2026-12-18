@@ -227,37 +227,39 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               return (
                 <article
                   key={product.id}
-                  className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 lg:p-10 shadow-xs hover:border-[#176B9A]/60 transition-all duration-200 group"
+                  className="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-all duration-200 group"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     
-                    {/* Left: Product Image Box */}
+                    {/* Left: Clean Light-Gray Rounded Image Stage */}
                     <div className="lg:col-span-5 relative">
-                      <div className="aspect-square w-full max-w-[420px] mx-auto p-4 bg-slate-50/80 border border-slate-200 rounded-sm flex items-center justify-center relative overflow-hidden group-hover:bg-slate-50 transition-colors">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-103"
-                          loading="lazy"
-                        />
-                        <div className="absolute top-3 left-3 bg-[#102A43] text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded-xs">
+                      <div className="w-full min-h-[300px] sm:min-h-[340px] p-6 bg-[#F7F9FC] border border-slate-200/70 rounded-xl flex flex-col items-center justify-between relative overflow-hidden">
+                        <div className="flex-1 w-full flex items-center justify-center">
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            className="w-full max-h-[260px] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-103"
+                            loading="lazy"
+                          />
+                        </div>
+                        <div className="pt-3 text-xs font-mono text-slate-400">
                           {product.modelCode}
                         </div>
                       </div>
                     </div>
 
                     {/* Right: Product Narrative & Specs Snapshot */}
-                    <div className="lg:col-span-7 space-y-6">
+                    <div className="lg:col-span-7 space-y-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EAF4F7] text-[#0D509B] font-mono text-xs font-semibold">
+                          {product.modelCode}
+                        </span>
+                        <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                          {product.category}
+                        </span>
+                      </div>
+
                       <div className="space-y-2">
-                        <div className="flex items-center gap-3 text-xs font-mono">
-                          <span className="text-[#176B9A] font-bold uppercase tracking-wider">
-                            {product.category}
-                          </span>
-                          <span className="text-slate-300">•</span>
-                          <span className="text-slate-500">
-                            {product.manufacturer} ({product.countryOfOrigin})
-                          </span>
-                        </div>
 
                         <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight group-hover:text-[#176B9A] transition-colors">
                           <a
