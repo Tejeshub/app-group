@@ -6,9 +6,10 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Sliders,
   Cpu,
-  ShieldCheck,
   Layers,
   HelpCircle,
   FileText,
@@ -173,7 +174,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   );
 
   return (
-    <div className="pt-24 lg:pt-28 pb-24 bg-[#F7F8FA] min-h-screen">
+    <div className="pt-24 lg:pt-28 pb-10 bg-[#F7F8FA] min-h-screen">
       {/* Editorial Header & Breadcrumb Nav */}
       <section className="bg-white border-b border-slate-200 py-8 lg:py-12">
         <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8">
@@ -243,60 +244,97 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
-          {/* Left Column: Photographic Presentation & Included Modules */}
-          <div className="lg:col-span-6 space-y-8">
-            {/* Primary High-Resolution Product Photograph */}
-            <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-10 shadow-xs relative">
-              <div className="aspect-square w-full flex items-center justify-center p-4 bg-slate-50/80 border border-slate-200/80 rounded-sm overflow-hidden">
-                <img
-                  src={activeImage || product.image}
-                  alt={product.name}
-                  className="w-full h-full object-contain"
-                  loading="eager"
-                />
-              </div>
+          {/* Left Column (Sticky on Desktop): Blue-Staged Image Carousel */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start space-y-4">
+            {(() => {
+              const rawImgs = product.galleryImages && product.galleryImages.length > 0 ? product.galleryImages : [product.image];
+              // Deduplicate images by exact path
+              const uniqueImgs = Array.from(new Set(rawImgs));
+              const currentIdx = Math.max(0, uniqueImgs.indexOf(activeImage || uniqueImgs[0]));
+              const currentSrc = uniqueImgs[currentIdx] || product.image;
 
-              {/* Multi-image thumbnail gallery if additional images exist */}
-              {product.galleryImages && product.galleryImages.length > 1 && (
-                <div className="flex items-center gap-3 mt-4 pt-4 border-t border-slate-200">
-                  {product.galleryImages.map((img, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setActiveImage(img)}
-                      className={`w-16 h-16 p-1 border rounded-xs transition-colors ${
-                        activeImage === img ? 'border-[#176B9A] bg-slate-100' : 'border-slate-200 bg-white'
-                      }`}
-                      aria-label={`View image thumbnail ${idx + 1}`}
-                    >
-                      <img src={img} alt="" className="w-full h-full object-contain" />
-                    </button>
-                  ))}
+              return (
+                <div className="relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between h-[380px] sm:h-[440px] lg:h-[480px]">
+                  <div
+                    className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none rounded-2xl"
+                    aria-hidden="true"
+                  />
+
+                  {/* Top Pill Badges */}
+                  <div className="relative z-10 flex items-center justify-between gap-2 shrink-0">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-mono text-xs font-semibold backdrop-blur-xs">
+                      {product.modelCode}
+                    </span>
+                    {uniqueImgs.length > 1 && (
+                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-blue-100 font-mono text-xs backdrop-blur-xs">
+                        {currentIdx + 1} / {uniqueImgs.length}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Centered Product Image */}
+                  <div className="relative z-10 flex-1 min-h-0 pt-4 flex items-center justify-center">
+                    <div className="w-full h-full bg-white/95 rounded-xl p-3 shadow-xl flex items-center justify-center overflow-hidden">
+                      <img
+                        src={currentSrc}
+                        alt={product.name}
+                        className="w-full h-full object-contain mix-blend-multiply"
+                        loading="eager"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Carousel Controls (only when multiple unique images exist) */}
+                  {uniqueImgs.length > 1 && (
+                    <div className="relative z-10 pt-4 flex items-center justify-between gap-3 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setActiveImage(uniqueImgs[(currentIdx - 1 + uniqueImgs.length) % uniqueImgs.length])}
+                        className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors"
+                        aria-label="Previous image"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+
+                      <div className="flex items-center gap-1.5">
+                        {uniqueImgs.map((img, idx) => (
+                          <button
+                            key={img}
+                            type="button"
+                            onClick={() => setActiveImage(img)}
+                            aria-label={`View image ${idx + 1}`}
+                            className={`h-2 rounded-full transition-all duration-200 ${
+                              idx === currentIdx ? 'w-6 bg-sky-300' : 'w-2 bg-white/35 hover:bg-white/60'
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setActiveImage(uniqueImgs[(currentIdx + 1) % uniqueImgs.length])}
+                        className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors"
+                        aria-label="Next image"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
                 </div>
-              )}
+              );
+            })()}
 
-              <div className="mt-4 flex items-center justify-between text-xs font-mono text-slate-400">
-                <span>Model Code: {product.modelCode}</span>
-                <span>Authentic Equipment Photography</span>
+            {/* Technical Orientation Banner (below sticky image) */}
+            <div className="p-8 lg:p-10 bg-[#102A43] text-white rounded-2xl space-y-4 min-h-[220px] flex flex-col justify-center">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#7FC6E6]">
+                Technical Orientation
               </div>
-            </div>
-
-            {/* Included System Units & Hardware Modules */}
-            <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2 pb-3 border-b border-slate-200">
-                <ShieldCheck className="w-4 h-4 text-[#176B9A]" />
-                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#102A43]">
-                  Included System Units & Software
-                </h2>
-              </div>
-
-              <ul className="space-y-2 text-xs font-mono text-slate-700">
-                {product.modules.map((mod, mIdx) => (
-                  <li key={mIdx} className="flex items-start gap-2.5 p-2 bg-[#F7F8FA] border border-slate-200/80 rounded-xs">
-                    <span className="text-[#176B9A] font-bold">✓</span>
-                    <span>{mod}</span>
-                  </li>
-                ))}
-              </ul>
+              <h3 className="text-xl font-bold tracking-tight">
+                Modular Chromatography Configurations
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed font-mono">
+                Pumps, autosamplers, column ovens, and diode array detectors can be configured according to analytical protocol requirements.
+              </p>
             </div>
 
             {/* Target Scientific Applications */}
@@ -322,7 +360,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
 
           {/* Right Column: Narrative Overview & Grouped Technical Specifications */}
-          <div className="lg:col-span-6 space-y-8">
+          <div className="lg:col-span-7 space-y-8">
             
             {/* Full Verified Description */}
             <div className="bg-white border border-slate-200 rounded-sm p-6 sm:p-8 space-y-4">
@@ -451,19 +489,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 </ul>
               </div>
             )}
-
-            {/* Bottom Support Banner */}
-            <div className="p-8 bg-[#102A43] text-white rounded-sm space-y-3">
-              <div className="text-xs font-mono uppercase tracking-widest text-[#7FC6E6]">
-                Technical Orientation
-              </div>
-              <h3 className="text-xl font-bold tracking-tight">
-                Modular Chromatography Configurations
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-mono">
-                Pumps, autosamplers, column ovens, and diode array detectors can be configured according to analytical protocol requirements.
-              </p>
-            </div>
 
           </div>
 

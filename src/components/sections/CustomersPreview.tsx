@@ -8,26 +8,27 @@ interface CustomerItem {
 
 /**
  * Official Customer List for APP – BEST SERVICES ASSURED.
- * Note: Per brand guidelines, only authentic official logos from each organisation's
- * official website/brand resources may be used. Where an official logo asset is not
- * locally verified, a clean typographic wordmark is rendered.
+ * Official logos sourced from each organisation's official website where publicly accessible.
+ * Organisations whose servers block automated asset retrieval retain clean typographic wordmarks.
  */
 const OFFICIAL_CUSTOMERS: CustomerItem[] = [
-  { name: 'PIRAMAL PHARMA LTD' },
+  { name: 'PIRAMAL PHARMA LTD', logoUrl: '/customers/piramal.svg', sourceUrl: 'https://www.piramal.com/' },
   { name: 'BIOCON LTD' },
-  { name: 'USV Private Limited' },
-  { name: 'CONCORD BIOTECH LIMITED' },
+  { name: 'USV Private Limited', logoUrl: '/customers/usv.svg', sourceUrl: 'https://www.usvindia.com/' },
+  { name: 'CONCORD BIOTECH LIMITED', logoUrl: '/customers/concord.webp', sourceUrl: 'https://www.concordbiotech.com/' },
   { name: 'SUN PHARMACEUTICAL INDUSTRIES LTD' },
   { name: 'Polypeptide Laboratories Pvt. Ltd' },
   { name: 'CIPLA LIMITED' },
-  { name: 'Indian Institute of Technology Bombay (POWAI)' },
+  { name: 'Indian Institute of Technology Bombay (POWAI)', logoUrl: '/customers/iitb.png', sourceUrl: 'https://www.iitb.ac.in/' },
 ];
 
 export const CustomersPreview: React.FC = () => {
+  const marqueeItems = [...OFFICIAL_CUSTOMERS, ...OFFICIAL_CUSTOMERS];
+
   return (
     <section
       id="customers"
-      className="py-16 lg:py-24 bg-white border-b border-slate-200"
+      className="py-16 lg:py-24 bg-white border-b border-slate-200 overflow-hidden"
       aria-label="Our Customers"
     >
       <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 space-y-10">
@@ -38,31 +39,43 @@ export const CustomersPreview: React.FC = () => {
               <span>Our Customers</span>
             </div>
             <h2 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl font-bold text-[#102A43] tracking-tight">
-              Trusted by leading pharmaceutical, biotech & research institutions.
+              Trusted by leading pharmaceutical, biotech &amp; research institutions.
             </h2>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {OFFICIAL_CUSTOMERS.map((customer) => (
-            <div
-              key={customer.name}
-              className="flex items-center justify-center min-h-[104px] p-6 bg-[#F7F8FA] border border-slate-200 rounded-sm text-center hover:border-[#0D509B]/50 transition-colors"
-            >
-              {customer.logoUrl ? (
-                <img
-                  src={customer.logoUrl}
-                  alt={customer.name}
-                  className="max-h-12 w-auto object-contain"
-                  loading="lazy"
-                />
-              ) : (
-                <span className="font-display font-semibold text-sm sm:text-base text-[#102A43] tracking-tight leading-snug">
-                  {customer.name}
-                </span>
-              )}
-            </div>
-          ))}
+        {/* Smooth Infinite Marquee Strip (pauses on hover, respects reduced motion) */}
+        <div className="relative group">
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-white to-transparent z-10"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-white to-transparent z-10"
+            aria-hidden="true"
+          />
+
+          <div className="flex w-max animate-customer-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:w-full motion-reduce:justify-center gap-5 py-2">
+            {marqueeItems.map((customer, idx) => (
+              <div
+                key={`${customer.name}-${idx}`}
+                className="flex items-center justify-center w-[240px] sm:w-[270px] h-[112px] p-6 bg-[#F7F9FC] border border-slate-200/90 rounded-xl text-center shrink-0 transition-all duration-300 hover:border-[#0D509B]/50 hover:shadow-md hover:-translate-y-1 bg-white"
+              >
+                {customer.logoUrl ? (
+                  <img
+                    src={customer.logoUrl}
+                    alt={customer.name}
+                    className="max-h-14 max-w-[190px] w-auto object-contain"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className="font-display font-semibold text-sm sm:text-base text-[#102A43] tracking-tight leading-snug">
+                    {customer.name}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

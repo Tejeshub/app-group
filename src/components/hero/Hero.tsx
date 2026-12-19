@@ -73,7 +73,7 @@ export const Hero: React.FC<HeroProps> = ({
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % count);
-    }, 5500);
+    }, 3500);
     return () => window.clearInterval(timer);
   }, [isPaused, count]);
 
@@ -172,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({
                   if (onExploreProducts) onExploreProducts();
                   else document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-sm bg-[#0D509B] border border-white/25 text-white font-semibold text-base hover:bg-[#176B9A] transition-all duration-150 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A]"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#0D509B] border border-white/25 text-white font-semibold text-base hover:bg-[#176B9A] transition-all duration-150 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A]"
               >
                 <span>Explore Verified Equipment</span>
                 <ArrowRight className="w-4 h-4" />
@@ -185,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({
                   if (onContact) onContact();
                   else document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm border border-white/25 bg-white/10 text-white font-medium text-base hover:bg-white/20 hover:border-white/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-white/25 bg-white/10 text-white font-medium text-base hover:bg-white/20 hover:border-white/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span>Contact Us</span>
               </a>
@@ -199,19 +199,19 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Right Side (55%): Interactive Frosted-Glass Fanned Card Carousel */}
           <div
-            className="w-full lg:w-[55%] flex flex-col items-center lg:pr-24 xl:pr-32 justify-center relative"
+            className="w-full lg:w-[55%] flex flex-col items-center lg:pr-20 xl:pr-28 justify-center relative"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
             {/* Subtle Ambient Backdrop Accent for Frosted Glass Depth */}
             <div
-              className="absolute w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-full bg-sky-300/20 blur-3xl pointer-events-none"
+              className="absolute w-[360px] sm:w-[480px] xl:w-[540px] h-[360px] sm:h-[490px] xl:h-[580px] rounded-full bg-sky-300/20 blur-3xl pointer-events-none"
               aria-hidden="true"
             />
 
             {/* 3-Card Visible Fanned Deck (Large Portrait Proportions) */}
             <div
-              className="relative w-[320px] sm:w-[380px] lg:w-[380px] xl:w-[420px] h-[420px] sm:h-[470px] xl:h-[510px] flex items-center justify-center touch-pan-y select-none"
+              className="relative w-[280px] sm:w-[390px] lg:w-[430px] xl:w-[470px] h-[380px] sm:h-[490px] lg:h-[540px] xl:h-[570px] flex items-center justify-center touch-pan-y select-none"
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
             >

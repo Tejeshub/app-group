@@ -1,11 +1,13 @@
-import React, { useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, FileText, X } from 'lucide-react';
 
 interface AboutPageProps {
   onNavigate: (url: string) => void;
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
+  const [activeCertificate, setActiveCertificate] = useState<{ title: string; url: string } | null>(null);
+
   useEffect(() => {
     document.title = 'About Us | APP – BEST SERVICES ASSURED';
     window.scrollTo(0, 0);
@@ -213,6 +215,124 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* Statutory Registrations & Certificates */}
+      <section className="py-14 lg:py-20 bg-white border-b border-slate-200">
+        <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 space-y-8">
+          <div className="max-w-3xl space-y-2">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#0D509B] font-semibold">
+              Statutory Registrations &amp; Certificates
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43]">
+              Verified Government of India Registrations
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 sm:p-7 bg-[#F7F9FC] border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EAF4F7] text-[#0D509B] font-mono text-[11px] font-semibold">
+                  MSME / UDYAM
+                </div>
+                <h3 className="text-lg font-bold text-[#102A43]">
+                  Udyam Registration Certificate
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Ministry of Micro, Small and Medium Enterprises, Government of India — Micro Enterprise (Services).
+                </p>
+              </div>
+              <div className="pt-3 border-t border-slate-200 space-y-3 font-mono text-xs">
+                <div className="space-y-1">
+                  <div className="text-slate-400 text-[10px] uppercase">Registration Number</div>
+                  <div className="font-bold text-[#102A43]">UDYAM-MH-18-0164522</div>
+                  <div className="text-slate-500 text-[11px]">Registered: 12/07/2022</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveCertificate({
+                      title: 'Udyam Registration Certificate',
+                      url: '/documents/certificates/udyam-registration-certificate.pdf',
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2.5 bg-[#0D509B] text-white text-xs font-mono font-semibold rounded-lg hover:bg-[#176B9A] transition-colors cursor-pointer"
+                >
+                  <span>View Certificate</span>
+                  <FileText className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-6 sm:p-7 bg-[#F7F9FC] border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EAF4F7] text-[#0D509B] font-mono text-[11px] font-semibold">
+                  DGFT / IEC
+                </div>
+                <h3 className="text-lg font-bold text-[#102A43]">
+                  Importer-Exporter Code (IEC)
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Directorate General of Foreign Trade, Ministry of Commerce and Industry — M/s APP (Proprietorship).
+                </p>
+              </div>
+              <div className="pt-3 border-t border-slate-200 space-y-3 font-mono text-xs">
+                <div className="space-y-1">
+                  <div className="text-slate-400 text-[10px] uppercase">IEC Number</div>
+                  <div className="font-bold text-[#102A43]">BDOPP0137M</div>
+                  <div className="text-slate-500 text-[11px]">Issued: 15/11/2022</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveCertificate({
+                      title: 'Importer-Exporter Code (IEC)',
+                      url: '/documents/certificates/iec-certificate.pdf',
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2.5 bg-[#0D509B] text-white text-xs font-mono font-semibold rounded-lg hover:bg-[#176B9A] transition-colors cursor-pointer"
+                >
+                  <span>View Certificate</span>
+                  <FileText className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-6 sm:p-7 bg-[#F7F9FC] border border-slate-200 rounded-xl space-y-4 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#EAF4F7] text-[#0D509B] font-mono text-[11px] font-semibold">
+                  GST REG-06
+                </div>
+                <h3 className="text-lg font-bold text-[#102A43]">
+                  GST Registration Certificate
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Government of India Form GST REG-06 — Regular Registration, Trade Name: APP.
+                </p>
+              </div>
+              <div className="pt-3 border-t border-slate-200 space-y-3 font-mono text-xs">
+                <div className="space-y-1">
+                  <div className="text-slate-400 text-[10px] uppercase">GSTIN</div>
+                  <div className="font-bold text-[#102A43]">27BDOPP0137M1Z4</div>
+                  <div className="text-slate-500 text-[11px]">Valid From: 26/09/2017</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveCertificate({
+                      title: 'GST Registration Certificate',
+                      url: '/documents/certificates/gst-registration-certificate.pdf',
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2.5 bg-[#0D509B] text-white text-xs font-mono font-semibold rounded-lg hover:bg-[#176B9A] transition-colors cursor-pointer"
+                >
+                  <span>View Certificate</span>
+                  <FileText className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Closing CTA */}
       <section className="py-12 lg:py-16 bg-white">
         <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
@@ -238,6 +358,42 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
       </section>
+      {/* In-Page Certificate Modal Viewer (no external redirect, no download button) */}
+      {activeCertificate && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setActiveCertificate(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeCertificate.title}
+        >
+          <div
+            className="bg-white rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-3.5 bg-[#0D509B] text-white flex items-center justify-between gap-4 shrink-0">
+              <div className="font-display font-bold text-sm sm:text-base truncate">
+                {activeCertificate.title}
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveCertificate(null)}
+                className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition-colors"
+                aria-label="Close certificate viewer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex-1 bg-slate-100">
+              <iframe
+                src={`${activeCertificate.url}#toolbar=0&navpanes=0`}
+                title={activeCertificate.title}
+                className="w-full h-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

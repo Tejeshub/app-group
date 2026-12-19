@@ -10,13 +10,53 @@ import {
   ArrowRight,
   Layers,
   X,
-  Gauge,
 } from 'lucide-react';
 
 interface ProductsPageProps {
   initialCategory?: string;
   initialQuery?: string;
   onNavigate: (url: string) => void;
+}
+
+function getCardSpecs(product: Product): { label: string; value: string }[] {
+  if (product.specs && product.specs.length > 0) {
+    return product.specs;
+  }
+  const extracted: { label: string; value: string }[] = [];
+  const lines = (product.fullDescription || '').split('\n');
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (line.startsWith('|') && !line.includes('---')) {
+      const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.replace(/\*\*/g, '').trim());
+      if (cells.length >= 3 && cells[0] && cells[1] && !/^pcs$/i.test(cells[0])) {
+        extracted.push({ label: cells[2] || `Item ${cells[0]}`, value: cells[1] });
+      } else if (cells.length === 2 && cells[0] && cells[1] && !/^parameter$/i.test(cells[0])) {
+        extracted.push({ label: cells[0], value: cells[1] });
+      }
+    } else {
+      const m = line.replace(/^[-•]\s*/, '').replace(/\*\*/g, '').match(/^([A-Za-z0-9\s/\-().]{3,40}?)\s*[:–]\s+(.{2,90})$/);
+      if (m && !m[1].toLowerCase().startsWith('note')) {
+        extracted.push({ label: m[1].trim(), value: m[2].trim() });
+      }
+    }
+    if (extracted.length >= 4) break;
+  }
+
+  // Fallback: extract real heading/paragraph highlights from this product's own fullDescription
+  if (extracted.length === 0) {
+    const blocks = (product.fullDescription || '').split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+    for (let i = 0; i < blocks.length && extracted.length < 4; i++) {
+      const b = blocks[i];
+      if (b.startsWith('### ')) {
+        const next = blocks[i + 1] && !blocks[i + 1].startsWith('#') ? blocks[i + 1].replace(/\*\*/g, '').trim() : '';
+        extracted.push({ label: b.slice(4).replace(/\*\*/g, '').trim(), value: next || product.category });
+      } else if (!b.startsWith('|') && b.length > 20) {
+        const clean = b.replace(/\*\*/g, '').replace(/^[-•]\s*/, '').trim();
+        extracted.push({ label: `Overview ${extracted.length + 1}`, value: clean });
+      }
+    }
+  }
+  return extracted.slice(0, 4);
 }
 
 export const ProductsPage: React.FC<ProductsPageProps> = ({
@@ -227,39 +267,43 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               return (
                 <article
                   key={product.id}
-                  className="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-all duration-200 group"
+                  className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 group"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-[520px]">
                     
-                    {/* Left: Clean Light-Gray Rounded Image Stage */}
-                    <div className="lg:col-span-5 relative">
-                      <div className="w-full min-h-[300px] sm:min-h-[340px] p-6 bg-[#F7F9FC] border border-slate-200/70 rounded-xl flex flex-col items-center justify-between relative overflow-hidden">
-                        <div className="flex-1 w-full flex items-center justify-center">
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            className="w-full max-h-[260px] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-103"
-                            loading="lazy"
-                          />
-                        </div>
-                        <div className="pt-3 text-xs font-mono text-slate-400">
-                          {product.modelCode}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right: Product Narrative & Specs Snapshot */}
-                    <div className="lg:col-span-7 space-y-5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EAF4F7] text-[#0D509B] font-mono text-xs font-semibold">
+                    {/* Left (50%): Brand Blue Stage with Top Pill & Larger Image */}
+                    <div className="lg:col-span-6 relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] p-5 sm:p-6 flex flex-col justify-between min-h-[320px] lg:h-full">
+                      <div
+                        className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none"
+                        aria-hidden="true"
+                      />
+                      <div className="relative z-10 flex items-center justify-between gap-2 shrink-0">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-mono text-xs font-semibold backdrop-blur-xs">
                           {product.modelCode}
                         </span>
-                        <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-blue-100 font-mono text-xs backdrop-blur-xs truncate max-w-[60%]">
                           {product.category}
                         </span>
                       </div>
 
-                      <div className="space-y-2">
+                      <div className="relative z-10 flex-1 min-h-0 pt-4 flex items-center justify-center">
+                        <div className="w-full h-full bg-white/95 rounded-xl p-2 sm:p-3 shadow-xl flex items-center justify-center overflow-hidden">
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-103"
+                            loading="lazy"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right (50%): Product Narrative & Specs Snapshot */}
+                    <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-4 bg-white lg:h-full overflow-hidden">
+                      <div className="space-y-2 min-h-0">
+                        <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                          {product.category} • {product.modelCode}
+                        </div>
 
                         <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight group-hover:text-[#176B9A] transition-colors">
                           <a
@@ -278,57 +322,43 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                         </p>
                       </div>
 
-                      <p className="text-sm text-slate-600 leading-relaxed font-sans">
+                      <p className="font-['Inter',sans-serif] text-sm text-slate-600 leading-relaxed line-clamp-2">
                         {product.shortDescription}
                       </p>
 
-                      {/* Key Engineering Specs Preview */}
-                      <div className="bg-[#F7F8FA] border border-slate-200 rounded-sm p-4">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-200 mb-2 font-bold flex items-center gap-1.5">
-                          <Gauge className="w-3.5 h-3.5 text-[#176B9A]" />
-                          <span>Key Operational Parameters</span>
+                      {/* 2-Column Mini Spec / Unit Cards */}
+                      {getCardSpecs(product).length > 0 && (
+                        <div className="pt-1 space-y-2">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                            Engineering Specifications &amp; System Units
+                          </div>
+                          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {getCardSpecs(product).slice(0, 4).map((spec, sIdx) => (
+                              <div
+                                key={sIdx}
+                                className="p-3 rounded-lg bg-[#F7F9FC] border border-slate-200/80"
+                              >
+                                <dt className="text-[10px] font-mono text-slate-400 uppercase tracking-wide truncate">
+                                  {spec.label}
+                                </dt>
+                                <dd className="text-xs sm:text-sm font-semibold text-[#102A43] mt-0.5 leading-snug line-clamp-2">
+                                  {spec.value}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
                         </div>
-                        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs">
-                          {product.specs.slice(0, 4).map((spec, sIdx) => (
-                            <div key={sIdx} className="flex flex-col">
-                              <dt className="text-[11px] font-mono text-slate-500">{spec.label}</dt>
-                              <dd className="font-semibold text-[#102A43] font-sans text-xs mt-0.5">{spec.value}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </div>
-
-                      {/* Included Hardware Modules Tag Strip */}
-                      <div className="space-y-1.5">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                          Included Hardware:
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {product.modules.slice(0, 4).map((mod, mIdx) => (
-                            <span
-                              key={mIdx}
-                              className="text-[10px] font-mono bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded-xs"
-                            >
-                              {mod}
-                            </span>
-                          ))}
-                          {product.modules.length > 4 && (
-                            <span className="text-[10px] font-mono bg-slate-100 text-slate-500 px-2 py-0.5 rounded-xs">
-                              +{product.modules.length - 4} more
-                            </span>
-                          )}
-                        </div>
-                      </div>
+                      )}
 
                       {/* Navigation Action Button */}
-                      <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                      <div className="pt-2">
                         <a
                           href={detailUrl}
                           onClick={(e) => {
                             e.preventDefault();
                             onNavigate(detailUrl);
                           }}
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0D509B] text-white text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-[#176B9A] transition-colors"
+                          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0D509B] text-white text-sm font-semibold rounded-lg hover:bg-[#176B9A] transition-colors shadow-xs"
                         >
                           <span>View Full Technical Specifications</span>
                           <ArrowRight className="w-4 h-4" />

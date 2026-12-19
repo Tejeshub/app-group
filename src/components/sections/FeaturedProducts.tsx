@@ -120,80 +120,91 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                 ref={(el) => {
                   sectionRefs.current[product.id] = el;
                 }}
-                className="scroll-mt-24 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 lg:p-10 transition-shadow hover:shadow-md"
+                className="scroll-mt-24 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-shadow hover:shadow-md"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                  {/* Left Column: Clean Light-Gray Rounded Image Stage */}
-                  <div className="lg:col-span-5 bg-[#F7F9FC] border border-slate-200/70 rounded-xl p-6 sm:p-8 flex flex-col items-center justify-between min-h-[340px] sm:min-h-[400px]">
-                    <div className="flex-1 w-full flex items-center justify-center">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className={`w-full max-h-[290px] object-contain mix-blend-multiply transition-all duration-700 ease-out cursor-pointer ${
-                          isVisible ? 'opacity-100 scale-100' : 'opacity-70 scale-98'
-                        }`}
-                        loading="lazy"
-                        onClick={() => handleProductClick(product)}
-                      />
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-[520px]">
+                  {/* Left Column (50%): Brand Blue Stage with Top Pills & Centered Product */}
+                  <div className="lg:col-span-6 relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] p-5 sm:p-6 flex flex-col justify-between min-h-[380px] lg:h-full">
+                    <div
+                      className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none"
+                      aria-hidden="true"
+                    />
+
+                    {/* Top Pill Badges */}
+                    <div className="relative z-10 flex items-center justify-between gap-2 shrink-0">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white font-mono text-xs font-semibold backdrop-blur-xs">
+                        {product.modelCode}
+                      </span>
+                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-blue-100 font-mono text-xs backdrop-blur-xs">
+                        System #{String(pIdx + 1).padStart(2, '0')} of {String(PRODUCTS_CATALOGUE.length).padStart(2, '0')}
+                      </span>
                     </div>
-                    <div className="pt-4 text-xs font-mono text-slate-400">
-                      System #{String(pIdx + 1).padStart(2, '0')} of {String(PRODUCTS_CATALOGUE.length).padStart(2, '0')}
+
+                    {/* Centered Product Image (Fits Blue Box) */}
+                    <div className="relative z-10 flex-1 min-h-0 pt-4 flex items-center justify-center">
+                      <div className="w-full h-full bg-white/95 rounded-xl p-2 sm:p-3 shadow-xl flex items-center justify-center overflow-hidden">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className={`w-full h-full object-contain mix-blend-multiply transition-all duration-700 ease-out cursor-pointer ${
+                            isVisible ? 'opacity-100 scale-100' : 'opacity-75 scale-98'
+                          }`}
+                          loading="lazy"
+                          onClick={() => handleProductClick(product)}
+                        />
+                      </div>
                     </div>
                   </div>
 
-                  {/* Right Column: Clean Editorial Info, Specs & CTA */}
-                  <div className="lg:col-span-7 flex flex-col space-y-6">
-                    {/* Top Meta Row */}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EAF4F7] text-[#0D509B] font-mono text-xs font-semibold">
-                        {product.modelCode}
-                      </span>
-                      <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                        {product.category} • System #{String(pIdx + 1).padStart(2, '0')} of {String(PRODUCTS_CATALOGUE.length).padStart(2, '0')}
-                      </span>
-                    </div>
-
-                    {/* Title & Description */}
-                    <div className="space-y-2.5">
-                      <h3 className="font-['Manrope',sans-serif] text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight hover:text-[#0D509B] transition-colors">
-                        <a
-                          href={detailUrl}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleProductClick(product);
-                          }}
-                        >
-                          {product.name}
-                        </a>
-                      </h3>
-                      <p className="font-['Inter',sans-serif] text-sm sm:text-base text-slate-600 leading-relaxed">
-                        {product.shortDescription}
-                      </p>
-                    </div>
-
-                    <div className="border-t border-slate-200" />
-
-                    {/* Specifications / System Units Grid */}
-                    <div className="space-y-3">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
-                        Engineering Specifications &amp; System Units
+                  {/* Right Column (50%): Clean White Info & 2-Col Spec Cards */}
+                  <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-4 bg-white lg:h-full overflow-hidden">
+                    <div className="space-y-3 min-h-0">
+                      <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                        {product.category} • {product.modelCode}
                       </div>
-                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-                        {getHomepageSpecs(product).map((spec, sIdx) => (
-                          <div key={sIdx} className="pb-2 border-b border-slate-100">
-                            <dt className="text-[11px] font-mono text-slate-400 uppercase tracking-wide">
-                              {spec.label}
-                            </dt>
-                            <dd className="text-sm font-semibold text-[#102A43] mt-0.5 leading-snug">
-                              {spec.value}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
+
+                      <div className="space-y-1.5">
+                        <h3 className="font-['Manrope',sans-serif] text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight hover:text-[#0D509B] transition-colors line-clamp-2">
+                          <a
+                            href={detailUrl}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleProductClick(product);
+                            }}
+                          >
+                            {product.name}
+                          </a>
+                        </h3>
+                        <p className="font-['Inter',sans-serif] text-sm text-slate-600 leading-relaxed line-clamp-2">
+                          {product.shortDescription}
+                        </p>
+                      </div>
+
+                      {/* 2-Column Mini Spec / Unit Cards */}
+                      <div className="pt-1 space-y-2">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                          Engineering Specifications &amp; System Units
+                        </div>
+                        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {getHomepageSpecs(product).slice(0, 4).map((spec, sIdx) => (
+                            <div
+                              key={sIdx}
+                              className="p-3 rounded-lg bg-[#F7F9FC] border border-slate-200/80"
+                            >
+                              <dt className="text-[10px] font-mono text-slate-400 uppercase tracking-wide truncate">
+                                {spec.label}
+                              </dt>
+                              <dd className="text-xs sm:text-sm font-semibold text-[#102A43] mt-0.5 leading-snug line-clamp-2">
+                                {spec.value}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
                     </div>
 
-                    {/* Primary CTA */}
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                    {/* Bottom CTA */}
+                    <div className="pt-2">
                       <a
                         href={detailUrl}
                         onClick={(e) => {

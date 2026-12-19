@@ -59,6 +59,19 @@ h1, h2, h3, h4, .font-display {
   text-wrap: balance;
 }
 
+@keyframes customer-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-customer-marquee {
+  animation: customer-marquee 28s linear infinite;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
