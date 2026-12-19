@@ -124,7 +124,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-[520px]">
                   {/* Left Column (50%): Brand Blue Stage with Top Pills & Centered Product */}
-                  <div className="lg:col-span-6 relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] p-5 sm:p-6 flex flex-col justify-between min-h-[380px] lg:h-full">
+                  <div className="lg:col-span-6 relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between h-[290px] sm:h-[320px] lg:h-full">
                     <div
                       className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none"
                       aria-hidden="true"
@@ -157,14 +157,14 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                   </div>
 
                   {/* Right Column (50%): Clean White Info & 2-Col Spec Cards */}
-                  <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-4 bg-white lg:h-full overflow-hidden">
-                    <div className="space-y-3 min-h-0">
-                      <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-3 lg:space-y-4 bg-white lg:h-full overflow-hidden">
+                    <div className="space-y-2 lg:space-y-3 min-h-0">
+                      <div className="text-[11px] lg:text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
                         {product.category} • {product.modelCode}
                       </div>
 
-                      <div className="space-y-1.5">
-                        <h3 className="font-['Manrope',sans-serif] text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight hover:text-[#0D509B] transition-colors line-clamp-2">
+                      <div className="space-y-1">
+                        <h3 className="font-['Manrope',sans-serif] text-xl sm:text-2xl lg:text-3xl font-bold text-[#102A43] tracking-tight hover:text-[#0D509B] transition-colors line-clamp-2">
                           <a
                             href={detailUrl}
                             onClick={(e) => {
@@ -175,26 +175,26 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                             {product.name}
                           </a>
                         </h3>
-                        <p className="font-['Inter',sans-serif] text-sm text-slate-600 leading-relaxed line-clamp-2">
+                        <p className="font-['Inter',sans-serif] text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
                           {product.shortDescription}
                         </p>
                       </div>
 
                       {/* 2-Column Mini Spec / Unit Cards */}
-                      <div className="pt-1 space-y-2">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                      <div className="pt-0.5 space-y-1.5 lg:space-y-2">
+                        <div className="text-[10px] lg:text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
                           Engineering Specifications &amp; System Units
                         </div>
-                        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <dl className="grid grid-cols-2 gap-2 lg:gap-2.5">
                           {getHomepageSpecs(product).slice(0, 4).map((spec, sIdx) => (
                             <div
                               key={sIdx}
-                              className="p-3 rounded-lg bg-[#F7F9FC] border border-slate-200/80"
+                              className="p-2 sm:p-2.5 lg:p-3 rounded-lg bg-[#F7F9FC] border border-slate-200/80"
                             >
-                              <dt className="text-[10px] font-mono text-slate-400 uppercase tracking-wide truncate">
+                              <dt className="text-[9px] lg:text-[10px] font-mono text-slate-400 uppercase tracking-wide truncate">
                                 {spec.label}
                               </dt>
-                              <dd className="text-xs sm:text-sm font-semibold text-[#102A43] mt-0.5 leading-snug line-clamp-2">
+                              <dd className="text-[11px] sm:text-xs lg:text-sm font-semibold text-[#102A43] mt-0.5 leading-snug line-clamp-2">
                                 {spec.value}
                               </dd>
                             </div>

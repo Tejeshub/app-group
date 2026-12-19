@@ -201,8 +201,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             </div>
           </div>
 
-          {/* Clean Category Navigation Strip */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Clean Category Navigation Strip (horizontal scroll on mobile, wrapped on desktop) */}
+          <div className="flex overflow-x-auto sm:flex-wrap items-center gap-2 pb-1 sm:pb-0">
             <span className="text-xs font-mono uppercase tracking-wider text-slate-400 mr-2 hidden sm:inline">
               Category:
             </span>
@@ -212,7 +212,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 <button
                   key={cat.slug}
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-sm transition-all duration-150 flex items-center gap-2 ${
+                  className={`shrink-0 whitespace-nowrap px-3.5 py-2 text-xs font-mono uppercase tracking-wider rounded-lg transition-all duration-150 flex items-center gap-2 ${
                     isActive
                       ? 'bg-[#0D509B] text-white font-bold shadow-xs'
                       : 'bg-white border border-slate-200 text-slate-600 hover:border-[#176B9A] hover:text-[#102A43]'
@@ -272,7 +272,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-[520px]">
                     
                     {/* Left (50%): Brand Blue Stage with Top Pill & Larger Image */}
-                    <div className="lg:col-span-6 relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] p-5 sm:p-6 flex flex-col justify-between min-h-[320px] lg:h-full">
+                    <div className="lg:col-span-6 relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between h-[290px] sm:h-[320px] lg:h-full">
                       <div
                         className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none"
                         aria-hidden="true"
@@ -299,7 +299,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     </div>
 
                     {/* Right (50%): Product Narrative & Specs Snapshot */}
-                    <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-4 bg-white lg:h-full overflow-hidden">
+                    <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-3 lg:space-y-4 bg-white lg:h-full overflow-hidden">
                       <div className="space-y-2 min-h-0">
                         <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
                           {product.category} • {product.modelCode}
@@ -332,16 +332,16 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                           <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
                             Engineering Specifications &amp; System Units
                           </div>
-                          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <dl className="grid grid-cols-2 gap-2 lg:gap-2.5">
                             {getCardSpecs(product).slice(0, 4).map((spec, sIdx) => (
                               <div
                                 key={sIdx}
-                                className="p-3 rounded-lg bg-[#F7F9FC] border border-slate-200/80"
+                                className="p-2 sm:p-2.5 lg:p-3 rounded-lg bg-[#F7F9FC] border border-slate-200/80"
                               >
-                                <dt className="text-[10px] font-mono text-slate-400 uppercase tracking-wide truncate">
+                                <dt className="text-[9px] lg:text-[10px] font-mono text-slate-400 uppercase tracking-wide truncate">
                                   {spec.label}
                                 </dt>
-                                <dd className="text-xs sm:text-sm font-semibold text-[#102A43] mt-0.5 leading-snug line-clamp-2">
+                                <dd className="text-[11px] sm:text-xs lg:text-sm font-semibold text-[#102A43] mt-0.5 leading-snug line-clamp-2">
                                   {spec.value}
                                 </dd>
                               </div>

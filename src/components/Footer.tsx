@@ -2,7 +2,7 @@ import React from 'react';
 import { Logo } from './common/Logo';
 import { DitherGridCanvas } from './hero/DitherGridCanvas';
 import { COMPANY_CONTACT } from '../data/company';
-import { Mail, Phone, MapPin, ArrowUp, ExternalLink } from 'lucide-react';
+import { Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 
 interface FooterProps {
   onNavigate?: (url: string) => void;
@@ -11,10 +11,6 @@ interface FooterProps {
 const CURRENT_YEAR = 2026;
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleLink = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     if (onNavigate) {
@@ -26,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   return (
     <footer
-      className="relative bg-[#0D509B] text-white overflow-hidden pt-20 pb-12"
+      className="relative bg-[#0D509B] text-white overflow-hidden pt-8 pb-6 lg:pt-20 lg:pb-12"
       aria-label="Site Footer"
     >
       {/* Matching Homepage Dither Grid Background */}
@@ -52,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
       <div className="max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         {/* Main Footer Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-12 pb-6 lg:pb-14 border-b border-white/20">
           {/* Brand and Mission Column */}
           <div className="lg:col-span-5 space-y-5">
             <Logo className="h-11" variant="light" showTagline={true} />
@@ -70,7 +66,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-sky-200">
               Navigation
             </h4>
-            <ul className="space-y-3 text-sm sm:text-base text-white/90 font-medium">
+            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-3 text-sm sm:text-base text-white/90 font-medium">
               <li>
                 <a href="/" onClick={(e) => handleLink(e, '/')} className="hover:text-sky-200 transition-colors">
                   Home
@@ -125,9 +121,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-sky-300 shrink-0 mt-1" />
-                <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-blue-50 font-sans">
+                <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-blue-50 font-sans w-full">
                   {COMPANY_CONTACT.locations.map((loc) => (
-                    <div key={loc.id} className="space-y-0.5">
+                    <div key={loc.id} className="p-3 lg:p-0 rounded-xl lg:rounded-none bg-white/10 lg:bg-transparent border border-white/15 lg:border-0 space-y-0.5">
                       <div className="font-bold text-white">{loc.name}:</div>
                       <div>{loc.fullFormatted}</div>
                       <a
@@ -147,30 +143,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Large APP - BEST SERVICE ASSURED Wordmark Display */}
-        <div className="relative pt-10 pb-6 flex flex-col items-center justify-center select-none overflow-hidden">
-          <div
-            className="text-[5.5vw] sm:text-[5.7vw] lg:text-[5.8vw] whitespace-nowrap font-black tracking-tighter leading-none font-mono text-center bg-gradient-to-b from-white/85 via-white/55 to-white/25 bg-clip-text text-transparent hover:from-white transition-all duration-500"
-            aria-hidden="true"
-          >
-            APP - BEST SERVICE ASSURED
-          </div>
-        </div>
-
-        {/* Bottom Bar: Copyright & Scroll to Top */}
-        <div className="pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-blue-100/90 font-mono">
+        {/* Bottom Bar: Copyright */}
+        <div className="pt-4 lg:pt-6 flex items-center justify-center sm:justify-start text-xs sm:text-sm text-blue-100/90 font-mono text-center sm:text-left">
           <div>
             &copy; {CURRENT_YEAR} {COMPANY_CONTACT.name}. All rights reserved.
           </div>
-
-          <button
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/15 border border-white/25 text-white hover:bg-white/25 transition-colors text-xs sm:text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-            aria-label="Scroll back to top"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="w-4 h-4 text-sky-200" />
-          </button>
         </div>
       </div>
     </footer>

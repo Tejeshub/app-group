@@ -37,16 +37,16 @@ export const Logo: React.FC<LogoProps> = ({
       </div>
 
       {showTagline && (
-        <div className="hidden sm:flex flex-col justify-center leading-none pl-2.5 border-l border-white/25">
+        <div className="flex flex-col justify-center leading-none pl-2 sm:pl-2.5 border-l border-white/25 min-w-0">
           <span
-            className={`font-display font-bold text-xs sm:text-sm tracking-wide ${
+            className={`font-display font-bold text-[11px] sm:text-sm tracking-wide truncate ${
               isLight ? 'text-white' : 'text-[#102A43]'
             }`}
           >
             APP – BEST SERVICES ASSURED
           </span>
           <span
-            className={`text-[9px] uppercase tracking-wider font-mono mt-0.5 font-medium ${
+            className={`text-[8px] sm:text-[9px] uppercase tracking-wider font-mono mt-0.5 font-medium truncate ${
               isLight ? 'text-blue-100/90' : 'text-slate-500'
             }`}
           >

@@ -124,7 +124,7 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] lg:min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0D509B] text-white pt-24 sm:pt-28 pb-10 px-4 sm:px-6 lg:px-[5%]"
+      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0D509B] text-white pt-20 sm:pt-24 lg:pt-28 pb-4 sm:pb-6 lg:pb-10 px-4 sm:px-6 lg:px-[5%]"
       aria-label="Scientific Equipment Introduction"
     >
       {/* Bayer-ordered Dither Grid Background */}
@@ -143,28 +143,28 @@ export const Hero: React.FC<HeroProps> = ({
       />
 
       {/* Main 45/55 Split Hero Container */}
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto my-auto py-4 lg:py-8">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-6">
-          {/* Left Side (45%): Typography & CTAs */}
-          <div className="w-full lg:w-[45%] flex flex-col items-start">
+      <div className="relative z-10 w-full max-w-[1720px] mx-auto my-auto py-2 lg:py-8">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-6">
+          {/* Left Side (45%): Typography & CTAs (centered on mobile, left-aligned on lg+) */}
+          <div className="w-full lg:w-[45%] flex flex-col items-center text-center lg:items-start lg:text-left">
             {/* Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-sm font-mono tracking-widest uppercase text-white mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 lg:px-4 lg:py-1.5 rounded-full bg-white/15 border border-white/25 text-[11px] sm:text-xs lg:text-sm font-mono tracking-widest uppercase text-white mb-3 lg:mb-6">
               <span className="w-2 h-2 rounded-full bg-[#E8C84A]" />
               <span>APP – BEST SERVICES ASSURED</span>
             </div>
 
             {/* Main Editorial Headline */}
-            <h1 className="font-['Manrope',sans-serif] text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-[-0.02em] leading-[1.06] text-white">
+            <h1 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-6xl xl:text-7xl font-extrabold tracking-[-0.02em] leading-[1.06] text-white">
               Precision chromatography &amp; laboratory systems.
             </h1>
 
             {/* Subtext */}
-            <p className="font-['Inter',sans-serif] mt-6 text-lg lg:text-xl text-slate-200 max-w-[600px] font-normal leading-relaxed">
+            <p className="font-['Inter',sans-serif] mt-3 lg:mt-6 text-sm sm:text-base lg:text-xl text-slate-200 max-w-[600px] font-normal leading-relaxed">
               Delivering advanced scientific solutions, chromatography instruments, and technical services with certified precision.
             </p>
 
             {/* Primary & Secondary Action CTAs */}
-            <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+            <div className="mt-4 lg:mt-7 flex flex-row items-center justify-center lg:justify-start gap-3 lg:gap-4 w-full sm:w-auto">
               <a
                 href="#products"
                 onClick={(e) => {
@@ -172,10 +172,10 @@ export const Hero: React.FC<HeroProps> = ({
                   if (onExploreProducts) onExploreProducts();
                   else document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#0D509B] border border-white/25 text-white font-semibold text-base hover:bg-[#176B9A] transition-all duration-150 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 lg:px-7 lg:py-3.5 rounded-lg bg-[#0D509B] border border-white/25 text-white font-semibold text-xs sm:text-sm lg:text-base hover:bg-[#176B9A] transition-all duration-150 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A]"
               >
                 <span>Explore Verified Equipment</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
               </a>
 
               <a
@@ -185,14 +185,14 @@ export const Hero: React.FC<HeroProps> = ({
                   if (onContact) onContact();
                   else document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-white/25 bg-white/10 text-white font-medium text-base hover:bg-white/20 hover:border-white/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 lg:px-7 lg:py-3.5 rounded-lg border border-white/25 bg-white/10 text-white font-medium text-xs sm:text-sm lg:text-base hover:bg-white/20 hover:border-white/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span>Contact Us</span>
               </a>
             </div>
 
             {/* Trust Line */}
-            <p className="mt-6 text-sm font-mono text-blue-100/90 tracking-wide">
+            <p className="mt-3 lg:mt-6 text-[11px] sm:text-xs lg:text-sm font-mono text-blue-100/90 tracking-wide">
               ✓ Authorized Distributor • Certified Calibration • 24/7 Support
             </p>
           </div>
@@ -209,9 +209,53 @@ export const Hero: React.FC<HeroProps> = ({
               aria-hidden="true"
             />
 
-            {/* 3-Card Visible Fanned Deck (Large Portrait Proportions) */}
+            {/* Mobile-Only Clean Single Product Card (compact to fit in 1 screen) */}
             <div
-              className="relative w-[280px] sm:w-[390px] lg:w-[430px] xl:w-[470px] h-[380px] sm:h-[490px] lg:h-[540px] xl:h-[570px] flex items-center justify-center touch-pan-y select-none"
+              className="lg:hidden w-full max-w-[340px] mx-auto bg-white rounded-2xl p-4 shadow-2xl text-center space-y-2.5 cursor-pointer"
+              onClick={() => handleCardClick(0, HERO_PRODUCTS[activeIndex].slug)}
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+            >
+              <div className="w-full h-[150px] sm:h-[190px] flex items-center justify-center p-1">
+                <img
+                  src={HERO_PRODUCTS[activeIndex].image}
+                  alt={HERO_PRODUCTS[activeIndex].name}
+                  className="w-full h-full object-contain mix-blend-multiply pointer-events-none"
+                  loading="eager"
+                />
+              </div>
+              <div className="space-y-1">
+                <div className="font-['Manrope',sans-serif] text-lg font-bold text-[#102A43] leading-snug">
+                  {HERO_PRODUCTS[activeIndex].name}
+                </div>
+                <div className="text-xs font-mono text-slate-500">
+                  {HERO_PRODUCTS[activeIndex].specValue} • {HERO_PRODUCTS[activeIndex].specLabel}
+                </div>
+              </div>
+              <div
+                className="flex items-center justify-center gap-2 pt-1"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {HERO_PRODUCTS.map((item, idx) => (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    onClick={() => {
+                      setIsPaused(true);
+                      setActiveIndex(idx);
+                    }}
+                    aria-label={`Go to ${item.name}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === activeIndex ? 'w-6 bg-[#0D509B]' : 'w-2 bg-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Desktop 3-Card Visible Fanned Deck (Vertical Rectangle Proportions) */}
+            <div
+              className="hidden lg:flex relative w-[370px] xl:w-[400px] h-[540px] xl:h-[580px] items-center justify-center touch-pan-y select-none"
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
             >
@@ -308,8 +352,8 @@ export const Hero: React.FC<HeroProps> = ({
               })}
             </div>
 
-            {/* Navigation Controls: < • • • > */}
-            <div className="mt-5 flex items-center justify-center gap-5 z-20">
+            {/* Desktop Navigation Controls: < • • • > */}
+            <div className="hidden lg:flex mt-5 items-center justify-center gap-5 z-20">
               <button
                 type="button"
                 onClick={handlePrev}
