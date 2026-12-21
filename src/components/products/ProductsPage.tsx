@@ -269,7 +269,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   key={product.id}
                   className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 group"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-[520px]">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[480px]">
                     
                     {/* Left (50%): Brand Blue Stage with Top Pill & Larger Image */}
                     <div className="lg:col-span-6 relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between h-[290px] sm:h-[320px] lg:h-full">
@@ -287,11 +287,11 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                       </div>
 
                       <div className="relative z-10 flex-1 min-h-0 pt-4 flex items-center justify-center">
-                        <div className="w-full h-full bg-white/95 rounded-xl p-2 sm:p-3 shadow-xl flex items-center justify-center overflow-hidden">
+                        <div className="w-full h-full min-h-0 bg-white/95 rounded-xl p-3 sm:p-4 shadow-xl flex items-center justify-center overflow-hidden">
                           <img
                             src={product.image}
                             alt={product.name}
-                            className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-103"
+                            className="max-w-full max-h-[200px] sm:max-h-[230px] lg:max-h-[380px] w-auto h-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-103"
                             loading="lazy"
                           />
                         </div>
@@ -299,7 +299,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     </div>
 
                     {/* Right (50%): Product Narrative & Specs Snapshot */}
-                    <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-3 lg:space-y-4 bg-white lg:h-full overflow-hidden">
+                    <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-3 lg:space-y-4 bg-white">
                       <div className="space-y-2 min-h-0">
                         <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
                           {product.category} • {product.modelCode}

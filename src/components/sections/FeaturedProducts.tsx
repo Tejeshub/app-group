@@ -122,7 +122,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                 }}
                 className="scroll-mt-24 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden transition-shadow hover:shadow-md"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-[520px]">
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[480px]">
                   {/* Left Column (50%): Brand Blue Stage with Top Pills & Centered Product */}
                   <div className="lg:col-span-6 relative bg-gradient-to-br from-[#0D509B] via-[#135BA8] to-[#0B3C7A] p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between h-[290px] sm:h-[320px] lg:h-full">
                     <div
@@ -140,13 +140,13 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                       </span>
                     </div>
 
-                    {/* Centered Product Image (Fits Blue Box) */}
+                    {/* Centered Product Image (Fits Blue Box without cropping) */}
                     <div className="relative z-10 flex-1 min-h-0 pt-4 flex items-center justify-center">
-                      <div className="w-full h-full bg-white/95 rounded-xl p-2 sm:p-3 shadow-xl flex items-center justify-center overflow-hidden">
+                      <div className="w-full h-full min-h-0 bg-white/95 rounded-xl p-3 sm:p-4 shadow-xl flex items-center justify-center overflow-hidden">
                         <img
                           src={product.image}
                           alt={product.name}
-                          className={`w-full h-full object-contain mix-blend-multiply transition-all duration-700 ease-out cursor-pointer ${
+                          className={`max-w-full max-h-[200px] sm:max-h-[230px] lg:max-h-[380px] w-auto h-auto object-contain mix-blend-multiply transition-all duration-700 ease-out cursor-pointer ${
                             isVisible ? 'opacity-100 scale-100' : 'opacity-75 scale-98'
                           }`}
                           loading="lazy"
@@ -157,7 +157,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                   </div>
 
                   {/* Right Column (50%): Clean White Info & 2-Col Spec Cards */}
-                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-3 lg:space-y-4 bg-white lg:h-full overflow-hidden">
+                  <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-3 lg:space-y-4 bg-white">
                     <div className="space-y-2 lg:space-y-3 min-h-0">
                       <div className="text-[11px] lg:text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
                         {product.category} • {product.modelCode}
