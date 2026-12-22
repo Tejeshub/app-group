@@ -31,22 +31,22 @@ export const Logo: React.FC<LogoProps> = ({
         <img
           src="/fevicon.webp"
           alt="APP – BEST SERVICES ASSURED"
-          className="h-full w-auto max-h-9 sm:max-h-10 object-contain block"
+          className="h-full w-auto max-h-[52px] sm:max-h-[58px] object-contain block"
           loading="eager"
         />
       </div>
 
       {showTagline && (
-        <div className="flex flex-col justify-center leading-none pl-2 sm:pl-2.5 border-l border-white/25 min-w-0">
+        <div className="flex flex-col justify-center leading-none pl-2.5 sm:pl-3 border-l border-white/25 min-w-0">
           <span
-            className={`font-display font-bold text-[11px] sm:text-sm tracking-wide truncate ${
+            className={`font-display font-bold text-[13px] sm:text-[15px] tracking-wide truncate ${
               isLight ? 'text-white' : 'text-[#102A43]'
             }`}
           >
             APP – BEST SERVICES ASSURED
           </span>
           <span
-            className={`text-[8px] sm:text-[9px] uppercase tracking-wider font-mono mt-0.5 font-medium truncate ${
+            className={`text-[9px] sm:text-[10px] uppercase tracking-wider font-sans font-medium mt-1 truncate ${
               isLight ? 'text-blue-100/90' : 'text-slate-500'
             }`}
           >

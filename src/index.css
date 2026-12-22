@@ -15,8 +15,8 @@
   --color-yellow-accent: #E8C84A;
   --color-yellow-hover: #D8B739;
   
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+  --font-sans: "Trebuchet MS", Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -29,14 +29,14 @@ body {
   padding: 0;
   background-color: var(--color-soft-white);
   color: var(--color-navy);
-  font-family: var(--font-sans);
+  font-family: "Trebuchet MS", Arial, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
+h1, h2, h3, h4, .font-display, nav a {
+  font-family: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
 }
 
 /* Custom scrollbar */

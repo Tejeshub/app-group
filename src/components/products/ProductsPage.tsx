@@ -131,7 +131,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-[#176B9A] font-semibold">
                 <Layers className="w-4 h-4 text-[#176B9A]" />
-                <span>Standardized Analytical Hardware</span>
+                <span>Preparative HPLC systems and other equipment</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#102A43] tracking-tight leading-[1.08]">
                 Scientific & Laboratory Equipment Catalogue

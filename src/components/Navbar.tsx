@@ -43,10 +43,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
     <>
       <header
         role="banner"
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-[#0D509B] min-h-[70px] flex items-center ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-[#0D509B] min-h-[76px] sm:min-h-[80px] flex items-center ${
           isScrolled || !isHomePage
-            ? 'border-b border-white/20 py-2.5 shadow-md shadow-black/15'
-            : 'border-b border-white/15 py-3'
+            ? 'border-b border-white/20 py-2 shadow-md shadow-black/15'
+            : 'border-b border-white/15 py-2.5'
         }`}
       >
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-[5%] flex items-center justify-between">
@@ -61,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
             className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A] rounded"
             aria-label="APP – BEST SERVICES ASSURED — Back to Home"
           >
-            <Logo className="h-10 sm:h-11" variant="light" showTagline={true} />
+            <Logo className="h-[52px] sm:h-[58px]" variant="light" showTagline={true} />
           </a>
 
           {/* Desktop Navigation Links */}
