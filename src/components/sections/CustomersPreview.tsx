@@ -55,21 +55,21 @@ export const CustomersPreview: React.FC = () => {
             aria-hidden="true"
           />
 
-          <div className="flex w-max animate-customer-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:w-full motion-reduce:justify-center gap-5 py-2">
+          <div className="flex w-max will-change-transform animate-customer-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:w-full motion-reduce:justify-center gap-6 py-3">
             {marqueeItems.map((customer, idx) => (
               <div
                 key={`${customer.name}-${idx}`}
-                className="flex items-center justify-center w-[240px] sm:w-[270px] h-[112px] p-6 bg-[#F7F9FC] border border-slate-200/90 rounded-xl text-center shrink-0 transition-all duration-300 hover:border-[#0D509B]/50 hover:shadow-md hover:-translate-y-1 bg-white"
+                className="group/card flex items-center justify-center w-[240px] sm:w-[270px] h-[112px] p-6 bg-white border border-[#DFE7F0] rounded-xl text-center shrink-0 shadow-xs transition-all duration-300 ease-out hover:border-[#24B6E5]/60 hover:shadow-[0_12px_28px_rgba(18,52,91,0.1)] hover:-translate-y-1.5"
               >
                 {customer.logoUrl ? (
                   <img
                     src={customer.logoUrl}
                     alt={customer.name}
-                    className="max-h-14 max-w-[190px] w-auto object-contain"
+                    className="max-h-14 max-w-[190px] w-auto object-contain transition-transform duration-300 group-hover/card:scale-105"
                     loading="lazy"
                   />
                 ) : (
-                  <span className="font-display font-semibold text-sm sm:text-base text-[#102A43] tracking-tight leading-snug">
+                  <span className="font-display font-semibold text-sm sm:text-base text-[#12345B] tracking-tight leading-snug transition-colors duration-300 group-hover/card:text-[#174B91]">
                     {customer.name}
                   </span>
                 )}

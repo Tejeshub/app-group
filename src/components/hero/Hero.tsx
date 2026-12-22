@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { DitherGridCanvas } from './DitherGridCanvas';
-import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Mail } from 'lucide-react';
 import { PRODUCTS_CATALOGUE } from '../../data/products';
 
 interface HeroProps {
@@ -124,21 +123,17 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0D509B] text-white pt-20 sm:pt-24 lg:pt-28 pb-4 sm:pb-6 lg:pb-10 px-3 sm:px-6 lg:px-8"
+      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#F7F9FC] text-[#12345B] pt-20 sm:pt-24 lg:pt-28 pb-4 sm:pb-6 lg:pb-10 px-3 sm:px-6 lg:px-8 border-b border-[#DFE7F0]"
       aria-label="Scientific Equipment Introduction"
     >
-      {/* Bayer-ordered Dither Grid Background */}
-      <div className="absolute inset-0 opacity-85 mix-blend-screen pointer-events-none">
-        <DitherGridCanvas interactive={true} />
-      </div>
-
-      {/* Atmospheric grading for crisp typography contrast */}
+      {/* Subtle Off-White & Ice-Blue Ambient Background */}
       <div
-        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0D509B]/70 via-[#176B9A]/35 to-[#0D509B]/80"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_75%_30%,#EDF3FA_0%,#F7F9FC_65%)]"
         aria-hidden="true"
       />
+      {/* Subtle Technical Grid Pattern */}
       <div
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_80%_20%,transparent_45%,#0D509B_95%)] opacity-60"
+        className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#DFE7F0_1px,transparent_1px),linear-gradient(to_bottom,#DFE7F0_1px,transparent_1px)] bg-[size:48px_48px] opacity-45"
         aria-hidden="true"
       />
 
@@ -147,40 +142,32 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-6">
           {/* Left Side (50%): Typography & CTAs (centered on mobile, left-aligned on lg+) */}
           <div className="w-full lg:w-[50%] flex flex-col items-center text-center lg:items-start lg:text-left">
-            {/* Prominent Transparent APP Logo with Soft White Dim Glow */}
+            {/* Prominent Transparent APP Logo */}
             <div className="relative mb-5 lg:mb-7 inline-flex items-center justify-center">
-              <div
-                className="absolute inset-x-2 -bottom-2 top-2 bg-white/35 blur-2xl rounded-full pointer-events-none"
-                aria-hidden="true"
-              />
               <img
                 src="/app-logo-transparent.webp"
                 alt="APP – BEST SERVICES ASSURED"
-                className="relative z-10 h-28 sm:h-32 lg:h-36 xl:h-40 w-auto object-contain block drop-shadow-[0_4px_18px_rgba(255,255,255,0.25)]"
+                className="relative z-10 h-28 sm:h-32 lg:h-36 xl:h-40 w-auto object-contain block"
                 loading="eager"
               />
             </div>
 
             {/* Two-Line Editorial Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[56px] font-extrabold tracking-[-0.02em] leading-[1.08] text-white">
+            <h1 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[56px] font-extrabold tracking-[-0.02em] leading-[1.08] text-[#12345B]">
               <span className="lg:whitespace-nowrap">
                 Precision{' '}
-                <span className="bg-gradient-to-r from-[#7FC6E6] via-[#49B8D6] to-[#EAF7FB] bg-clip-text text-transparent">
-                  chromatography
-                </span>{' '}
-                &amp;
+                <span className="bg-gradient-to-r from-[#24B6E5] to-[#1456A0] bg-clip-text text-transparent">
+                  chromatography &amp;
+                </span>
               </span>
               <br />
-              <span>
-                <span className="bg-gradient-to-r from-[#7FC6E6] via-[#49B8D6] to-[#EAF7FB] bg-clip-text text-transparent">
-                  laboratory
-                </span>{' '}
-                systems.
+              <span className="bg-gradient-to-r from-[#24B6E5] to-[#1456A0] bg-clip-text text-transparent">
+                laboratory systems.
               </span>
             </h1>
 
             {/* Subtext */}
-            <p className="mt-4 lg:mt-6 text-base sm:text-lg lg:text-xl text-slate-200 max-w-[620px] font-normal leading-relaxed">
+            <p className="mt-4 lg:mt-6 text-base sm:text-lg lg:text-xl text-[#52647A] max-w-[620px] font-normal leading-relaxed">
               Delivering advanced scientific solutions, chromatography instruments, and technical services with certified precision.
             </p>
 
@@ -193,7 +180,7 @@ export const Hero: React.FC<HeroProps> = ({
                   if (onExploreProducts) onExploreProducts();
                   else document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 lg:px-7 lg:py-3.5 rounded-lg bg-[#0D509B] border border-white/25 text-white font-semibold text-xs sm:text-sm lg:text-base hover:bg-[#176B9A] transition-all duration-150 shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 lg:px-7 lg:py-3.5 rounded-lg bg-[#174B91] text-white font-semibold text-xs sm:text-sm lg:text-base hover:bg-[#12345B] transition-all duration-150 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174B91]"
               >
                 <span>Explore Verified Equipment</span>
                 <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
@@ -206,16 +193,25 @@ export const Hero: React.FC<HeroProps> = ({
                   if (onContact) onContact();
                   else document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 lg:px-7 lg:py-3.5 rounded-lg border border-white/25 bg-white/10 text-white font-medium text-xs sm:text-sm lg:text-base hover:bg-white/20 hover:border-white/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 lg:px-7 lg:py-3.5 rounded-lg border border-[#174B91]/35 bg-white text-[#174B91] font-medium text-xs sm:text-sm lg:text-base hover:bg-[#EDF3FA] hover:border-[#174B91] transition-colors shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174B91]"
               >
+                <Mail className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
                 <span>Contact Us</span>
               </a>
             </div>
 
-            {/* Trust Line */}
-            <p className="mt-3 lg:mt-6 text-[11px] sm:text-xs lg:text-sm font-mono text-blue-100/90 tracking-wide">
-              ✓ Authorized Distributor • Certified Calibration • 24/7 Support
-            </p>
+            {/* Trust Line Pills */}
+            <div className="mt-4 lg:mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#DFE7F0] text-[11px] sm:text-xs font-medium text-[#52647A] shadow-xs">
+                <span className="text-[#174B91] font-bold">✓</span> Authorized Distributor
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#DFE7F0] text-[11px] sm:text-xs font-medium text-[#52647A] shadow-xs">
+                <span className="text-[#174B91] font-bold">✓</span> Certified Calibration
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#DFE7F0] text-[11px] sm:text-xs font-medium text-[#52647A] shadow-xs">
+                <span className="text-[#174B91] font-bold">✓</span> 24/7 Support
+              </span>
+            </div>
           </div>
 
           {/* Right Side (50%): Interactive Frosted-Glass Fanned Card Carousel */}
@@ -224,15 +220,15 @@ export const Hero: React.FC<HeroProps> = ({
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            {/* Subtle Ambient Backdrop Accent for Frosted Glass Depth */}
+            {/* Subtle Ambient Backdrop Accent */}
             <div
-              className="absolute w-[360px] sm:w-[480px] xl:w-[540px] h-[360px] sm:h-[490px] xl:h-[580px] rounded-full bg-sky-300/20 blur-3xl pointer-events-none"
+              className="absolute w-[360px] sm:w-[480px] xl:w-[540px] h-[360px] sm:h-[490px] xl:h-[580px] rounded-full bg-[#24B6E5]/10 blur-3xl pointer-events-none"
               aria-hidden="true"
             />
 
             {/* Mobile-Only Clean Single Product Card (compact to fit in 1 screen) */}
             <div
-              className="lg:hidden w-full max-w-[340px] mx-auto bg-white rounded-2xl p-4 shadow-2xl text-center space-y-2.5 cursor-pointer"
+              className="lg:hidden w-full max-w-[340px] mx-auto bg-white border border-[#DFE7F0] rounded-2xl p-4 shadow-lg text-center space-y-2.5 cursor-pointer"
               onClick={() => handleCardClick(0, HERO_PRODUCTS[activeIndex].slug)}
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
@@ -294,10 +290,10 @@ export const Hero: React.FC<HeroProps> = ({
 
                 const zIndex = offset === 0 ? 30 : offset === 1 ? 20 : 10;
                 const cardSurface = isActive
-                  ? 'bg-gradient-to-b from-[#176B9A]/50 via-[#0D509B]/65 to-[#0B2351]/80 backdrop-blur-xl border border-white/45 shadow-[0_30px_70px_rgba(4,15,40,0.6),0_0_25px_rgba(127,198,230,0.2)] opacity-100'
+                  ? 'bg-white border border-[#DFE7F0] shadow-[0_24px_60px_rgba(18,52,91,0.12)] opacity-100'
                   : offset === 1
-                  ? 'bg-[#104F73]/40 backdrop-blur-md border border-white/30 shadow-[0_20px_50px_rgba(4,15,40,0.45)] opacity-75 hover:opacity-90'
-                  : 'bg-[#0D509B]/35 backdrop-blur-md border border-white/25 shadow-[0_16px_40px_rgba(4,15,40,0.35)] opacity-50 hover:opacity-70';
+                  ? 'bg-[#F7F9FC] border border-[#DFE7F0] shadow-[0_16px_40px_rgba(18,52,91,0.08)] opacity-90 hover:opacity-100'
+                  : 'bg-[#EDF3FA] border border-[#DFE7F0] shadow-[0_12px_30px_rgba(18,52,91,0.06)] opacity-75 hover:opacity-95';
 
                 return (
                   <div
@@ -320,7 +316,7 @@ export const Hero: React.FC<HeroProps> = ({
                     }}
                   >
                     {/* Seamless Product Image Container */}
-                    <div className="relative flex-1 min-h-0 w-full rounded-2xl bg-white/95 p-4 shadow-inner flex items-center justify-center overflow-hidden">
+                    <div className="relative flex-1 min-h-0 w-full rounded-2xl bg-[#F7F9FC] border border-[#EDF3FA] p-4 flex items-center justify-center overflow-hidden">
                       <img
                         src={item.image}
                         alt={item.name}
@@ -329,41 +325,41 @@ export const Hero: React.FC<HeroProps> = ({
                       />
                     </div>
 
-                    {/* Integrated Glass Footer inside Card */}
+                    {/* Integrated Footer inside Card */}
                     <div className="flex items-end justify-between gap-3 pt-1">
                       <div className="min-w-0">
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-sky-200/85">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#1456A0]">
                           Verified Instrument
                         </div>
-                        <div className="font-['Manrope',sans-serif] text-lg font-semibold text-white leading-snug line-clamp-2">
+                        <div className="font-['Manrope',sans-serif] text-lg font-semibold text-[#12345B] leading-snug line-clamp-2">
                           {item.name}
                         </div>
                       </div>
 
                       {/* Floating Circular Gauge Spec Card */}
-                      <div className="shrink-0 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-3 py-2 flex flex-col items-center justify-center text-center min-w-[92px]">
+                      <div className="shrink-0 bg-[#F7F9FC] border border-[#DFE7F0] rounded-2xl px-3 py-2 flex flex-col items-center justify-center text-center min-w-[92px]">
                         <div className="relative w-12 h-7 flex items-end justify-center mb-0.5">
                           <svg viewBox="0 0 48 26" className="w-full h-full overflow-visible" aria-hidden="true">
                             <path
                               d="M 4 24 A 20 20 0 0 1 44 24"
                               fill="none"
-                              stroke="rgba(255,255,255,0.2)"
+                              stroke="rgba(18,52,91,0.12)"
                               strokeWidth="3.5"
                               strokeLinecap="round"
                             />
                             <path
                               d="M 4 24 A 20 20 0 0 1 38 10"
                               fill="none"
-                              stroke="#7FC6E6"
+                              stroke="#24B6E5"
                               strokeWidth="3.5"
                               strokeLinecap="round"
                             />
                           </svg>
                         </div>
-                        <div className="text-[11px] font-mono font-bold text-white leading-tight whitespace-nowrap">
+                        <div className="text-[11px] font-mono font-bold text-[#12345B] leading-tight whitespace-nowrap">
                           {item.specValue}
                         </div>
-                        <div className="text-[9px] font-mono uppercase tracking-wider text-sky-200/80 mt-0.5">
+                        <div className="text-[9px] font-mono uppercase tracking-wider text-[#52647A] mt-0.5">
                           {item.specLabel}
                         </div>
                       </div>
@@ -378,7 +374,7 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={handlePrev}
-                className="w-11 h-11 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                className="w-11 h-11 rounded-full bg-white border border-[#DFE7F0] shadow-sm flex items-center justify-center text-[#12345B] hover:bg-[#EDF3FA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174B91]"
                 aria-label="Previous product"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -396,8 +392,8 @@ export const Hero: React.FC<HeroProps> = ({
                     aria-label={`Go to ${item.name}`}
                     className={`h-2 rounded-full transition-all duration-300 ${
                       idx === activeIndex
-                        ? 'w-10 bg-sky-300'
-                        : 'w-4 bg-white/30 hover:bg-white/55'
+                        ? 'w-10 bg-[#174B91]'
+                        : 'w-4 bg-[#CBD5E1] hover:bg-[#94A3B8]'
                     }`}
                   />
                 ))}
@@ -406,7 +402,7 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={handleNext}
-                className="w-11 h-11 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                className="w-11 h-11 rounded-full bg-white border border-[#DFE7F0] shadow-sm flex items-center justify-center text-[#12345B] hover:bg-[#EDF3FA] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174B91]"
                 aria-label="Next product"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -417,19 +413,19 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Hero Bottom Bar with Scroll Link */}
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-300">
+      <div className="relative z-10 w-full max-w-[1720px] mx-auto pt-6 border-t border-[#DFE7F0] flex items-center justify-between text-xs font-mono text-[#52647A]">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-[#49B8D6] rounded-full animate-pulse" />
+          <span className="w-1.5 h-1.5 bg-[#24B6E5] rounded-full animate-pulse" />
           <span>APP – BEST SERVICES ASSURED • Analytical Laboratory Equipment</span>
         </div>
 
         <button
           onClick={handleScrollToNext}
-          className="inline-flex items-center gap-2 text-slate-200 hover:text-white transition-colors focus:outline-none"
+          className="inline-flex items-center gap-2 text-[#12345B] hover:text-[#174B91] transition-colors focus:outline-none"
           aria-label="Scroll to company introduction"
         >
           <span className="hidden sm:inline uppercase tracking-wider text-[11px]">System Overview</span>
-          <ArrowDown className="w-3.5 h-3.5 text-[#49B8D6] animate-bounce" />
+          <ArrowDown className="w-3.5 h-3.5 text-[#24B6E5] animate-bounce" />
         </button>
       </div>
     </section>

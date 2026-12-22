@@ -49,14 +49,6 @@ export const ContactTeaser: React.FC<ContactTeaserProps> = ({ onNavigate }) => {
                 <span>Go to Contact Page</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
-
-              <a
-                href={`mailto:${COMPANY_CONTACT.primaryEmail}?cc=${COMPANY_CONTACT.salesEmail}&subject=Laboratory%20Specification%20Inquiry`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-sm border border-slate-300 text-slate-700 font-mono text-xs uppercase tracking-wider hover:bg-slate-50 transition-colors"
-              >
-                <Mail className="w-4 h-4 text-[#176B9A]" />
-                <span>Email Engineering Desk</span>
-              </a>
             </div>
           </div>
 
