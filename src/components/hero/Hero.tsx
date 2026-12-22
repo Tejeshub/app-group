@@ -40,9 +40,13 @@ function extractKeySpec(fullDescription: string, category: string): { label: str
   return { label: 'Category', value: category };
 }
 
-const HERO_PRODUCTS: CarouselItem[] = [0, 1, 2, 4, 10, 22]
-  .map((idx) => PRODUCTS_CATALOGUE[idx])
-  .filter(Boolean)
+const HERO_PRODUCTS: CarouselItem[] = [
+  ...([0, 1, 2, 4, 10, 22]
+    .map((idx) => PRODUCTS_CATALOGUE[idx])
+    .filter(Boolean)),
+  ...PRODUCTS_CATALOGUE.filter((p) => p.slug === 'ecom-ecp2011sp-analytical-single-piston-pump'),
+]
+  .filter((p, idx, arr) => arr.findIndex((x) => x.slug === p.slug) === idx)
   .map((p) => {
     const spec = extractKeySpec(p.fullDescription, p.category);
     return {
@@ -290,10 +294,10 @@ export const Hero: React.FC<HeroProps> = ({
 
                 const zIndex = offset === 0 ? 30 : offset === 1 ? 20 : 10;
                 const cardSurface = isActive
-                  ? 'bg-white border border-[#DFE7F0] shadow-[0_24px_60px_rgba(18,52,91,0.12)] opacity-100'
+                  ? 'bg-gradient-to-b from-[#176B9A] via-[#0D509B] to-[#0B2351] border border-white/30 shadow-[0_24px_60px_rgba(11,35,81,0.35)] opacity-100'
                   : offset === 1
-                  ? 'bg-[#F7F9FC] border border-[#DFE7F0] shadow-[0_16px_40px_rgba(18,52,91,0.08)] opacity-90 hover:opacity-100'
-                  : 'bg-[#EDF3FA] border border-[#DFE7F0] shadow-[0_12px_30px_rgba(18,52,91,0.06)] opacity-75 hover:opacity-95';
+                  ? 'bg-[#104F73]/90 border border-white/25 shadow-[0_18px_45px_rgba(11,35,81,0.22)] opacity-90 hover:opacity-100'
+                  : 'bg-[#0D509B]/80 border border-white/20 shadow-[0_14px_35px_rgba(11,35,81,0.16)] opacity-75 hover:opacity-95';
 
                 return (
                   <div
@@ -316,7 +320,7 @@ export const Hero: React.FC<HeroProps> = ({
                     }}
                   >
                     {/* Seamless Product Image Container */}
-                    <div className="relative flex-1 min-h-0 w-full rounded-2xl bg-[#F7F9FC] border border-[#EDF3FA] p-4 flex items-center justify-center overflow-hidden">
+                    <div className="relative flex-1 min-h-0 w-full rounded-2xl bg-white/95 p-4 shadow-inner flex items-center justify-center overflow-hidden">
                       <img
                         src={item.image}
                         alt={item.name}
@@ -325,41 +329,41 @@ export const Hero: React.FC<HeroProps> = ({
                       />
                     </div>
 
-                    {/* Integrated Footer inside Card */}
+                    {/* Integrated Glass Footer inside Card */}
                     <div className="flex items-end justify-between gap-3 pt-1">
                       <div className="min-w-0">
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#1456A0]">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-sky-200/85">
                           Verified Instrument
                         </div>
-                        <div className="font-['Manrope',sans-serif] text-lg font-semibold text-[#12345B] leading-snug line-clamp-2">
+                        <div className="font-['Manrope',sans-serif] text-lg font-semibold text-white leading-snug line-clamp-2">
                           {item.name}
                         </div>
                       </div>
 
                       {/* Floating Circular Gauge Spec Card */}
-                      <div className="shrink-0 bg-[#F7F9FC] border border-[#DFE7F0] rounded-2xl px-3 py-2 flex flex-col items-center justify-center text-center min-w-[92px]">
+                      <div className="shrink-0 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-3 py-2 flex flex-col items-center justify-center text-center min-w-[92px]">
                         <div className="relative w-12 h-7 flex items-end justify-center mb-0.5">
                           <svg viewBox="0 0 48 26" className="w-full h-full overflow-visible" aria-hidden="true">
                             <path
                               d="M 4 24 A 20 20 0 0 1 44 24"
                               fill="none"
-                              stroke="rgba(18,52,91,0.12)"
+                              stroke="rgba(255,255,255,0.2)"
                               strokeWidth="3.5"
                               strokeLinecap="round"
                             />
                             <path
                               d="M 4 24 A 20 20 0 0 1 38 10"
                               fill="none"
-                              stroke="#24B6E5"
+                              stroke="#7FC6E6"
                               strokeWidth="3.5"
                               strokeLinecap="round"
                             />
                           </svg>
                         </div>
-                        <div className="text-[11px] font-mono font-bold text-[#12345B] leading-tight whitespace-nowrap">
+                        <div className="text-[11px] font-mono font-bold text-white leading-tight whitespace-nowrap">
                           {item.specValue}
                         </div>
-                        <div className="text-[9px] font-mono uppercase tracking-wider text-[#52647A] mt-0.5">
+                        <div className="text-[9px] font-mono uppercase tracking-wider text-sky-200/80 mt-0.5">
                           {item.specLabel}
                         </div>
                       </div>
