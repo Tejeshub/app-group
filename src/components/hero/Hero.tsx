@@ -147,17 +147,17 @@ export const Hero: React.FC<HeroProps> = ({
           {/* Left Side (50%): Typography & CTAs (centered on mobile, left-aligned on lg+) */}
           <div className="w-full lg:w-[50%] flex flex-col items-center text-center lg:items-start lg:text-left">
             {/* Prominent Transparent APP Logo */}
-            <div className="relative mb-5 lg:mb-7 inline-flex items-center justify-center">
+            <div className="relative mb-4 lg:mb-6 inline-flex items-center justify-center">
               <img
                 src="/app-logo-transparent.webp"
                 alt="APP – BEST SERVICES ASSURED"
-                className="relative z-10 h-28 sm:h-32 lg:h-36 xl:h-40 w-auto object-contain block"
+                className="relative z-10 h-[clamp(5.25rem,8.5vw,9.5rem)] w-auto object-contain block"
                 loading="eager"
               />
             </div>
 
             {/* Two-Line Editorial Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[56px] font-extrabold tracking-[-0.02em] leading-[1.08] text-[#12345B]">
+            <h1 className="text-[clamp(1.875rem,3.3vw,3.5rem)] font-extrabold tracking-[-0.02em] leading-[1.08] text-[#12345B]">
               <span className="lg:whitespace-nowrap">
                 Precision{' '}
                 <span className="bg-gradient-to-r from-[#24B6E5] to-[#1456A0] bg-clip-text text-transparent">
@@ -171,7 +171,7 @@ export const Hero: React.FC<HeroProps> = ({
             </h1>
 
             {/* Subtext */}
-            <p className="mt-4 lg:mt-6 text-base sm:text-lg lg:text-xl text-[#52647A] max-w-[620px] font-normal leading-relaxed">
+            <p className="mt-4 lg:mt-5 text-[clamp(0.95rem,1.15vw,1.25rem)] text-[#52647A] max-w-[600px] font-normal leading-relaxed">
               Delivering advanced scientific solutions, chromatography instruments, and technical services with certified precision.
             </p>
 
@@ -220,7 +220,7 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Right Side (50%): Interactive Frosted-Glass Fanned Card Carousel */}
           <div
-            className="w-full lg:w-[50%] flex flex-col items-center lg:pr-16 xl:pr-20 lg:-translate-x-4 justify-center relative"
+            className="w-full lg:w-[50%] flex flex-col items-center lg:pr-12 xl:pr-16 justify-center relative"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
@@ -274,9 +274,9 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            {/* Desktop 3-Card Visible Fanned Deck (Vertical Rectangle Proportions) */}
+            {/* Desktop 3-Card Visible Fanned Deck (Fluid Vertical Rectangle Proportions) */}
             <div
-              className="hidden lg:flex relative w-[410px] xl:w-[440px] h-[560px] xl:h-[600px] items-center justify-center touch-pan-y select-none"
+              className="hidden lg:flex relative w-[clamp(290px,24vw,420px)] h-[clamp(390px,56vh,570px)] items-center justify-center touch-pan-y select-none"
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
             >
