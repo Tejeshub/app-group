@@ -16,8 +16,12 @@
   --color-yellow-hover: #D8B739;
   
   --font-display: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
-  --font-sans: "Trebuchet MS", Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+  --font-mono: "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+}
+
+* {
+  font-family: "Century Gothic", "Trebuchet MS", Arial, sans-serif !important;
 }
 
 :root {

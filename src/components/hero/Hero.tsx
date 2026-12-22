@@ -124,7 +124,7 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0D509B] text-white pt-20 sm:pt-24 lg:pt-28 pb-4 sm:pb-6 lg:pb-10 px-4 sm:px-6 lg:px-[5%]"
+      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0D509B] text-white pt-20 sm:pt-24 lg:pt-28 pb-4 sm:pb-6 lg:pb-10 px-3 sm:px-6 lg:px-8"
       aria-label="Scientific Equipment Introduction"
     >
       {/* Bayer-ordered Dither Grid Background */}
@@ -145,21 +145,42 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Main 45/55 Split Hero Container */}
       <div className="relative z-10 w-full max-w-[1720px] mx-auto my-auto py-2 lg:py-8">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-6">
-          {/* Left Side (45%): Typography & CTAs (centered on mobile, left-aligned on lg+) */}
-          <div className="w-full lg:w-[45%] flex flex-col items-center text-center lg:items-start lg:text-left">
-            {/* Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 lg:px-4 lg:py-1.5 rounded-full bg-white/15 border border-white/25 text-[11px] sm:text-xs lg:text-sm font-mono tracking-widest uppercase text-white mb-3 lg:mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#E8C84A]" />
-              <span>APP – BEST SERVICES ASSURED</span>
+          {/* Left Side (50%): Typography & CTAs (centered on mobile, left-aligned on lg+) */}
+          <div className="w-full lg:w-[50%] flex flex-col items-center text-center lg:items-start lg:text-left">
+            {/* Prominent Transparent APP Logo with Soft White Dim Glow */}
+            <div className="relative mb-5 lg:mb-7 inline-flex items-center justify-center">
+              <div
+                className="absolute inset-x-2 -bottom-2 top-2 bg-white/35 blur-2xl rounded-full pointer-events-none"
+                aria-hidden="true"
+              />
+              <img
+                src="/app-logo-transparent.webp"
+                alt="APP – BEST SERVICES ASSURED"
+                className="relative z-10 h-28 sm:h-32 lg:h-36 xl:h-40 w-auto object-contain block drop-shadow-[0_4px_18px_rgba(255,255,255,0.25)]"
+                loading="eager"
+              />
             </div>
 
-            {/* Main Editorial Headline */}
-            <h1 className="font-['Manrope',sans-serif] text-3xl sm:text-4xl lg:text-6xl xl:text-7xl font-extrabold tracking-[-0.02em] leading-[1.06] text-white">
-              Precision chromatography &amp; laboratory systems.
+            {/* Two-Line Editorial Headline */}
+            <h1 className="text-3xl sm:text-4xl lg:text-[48px] xl:text-[56px] font-extrabold tracking-[-0.02em] leading-[1.08] text-white">
+              <span className="lg:whitespace-nowrap">
+                Precision{' '}
+                <span className="bg-gradient-to-r from-[#7FC6E6] via-[#49B8D6] to-[#EAF7FB] bg-clip-text text-transparent">
+                  chromatography
+                </span>{' '}
+                &amp;
+              </span>
+              <br />
+              <span>
+                <span className="bg-gradient-to-r from-[#7FC6E6] via-[#49B8D6] to-[#EAF7FB] bg-clip-text text-transparent">
+                  laboratory
+                </span>{' '}
+                systems.
+              </span>
             </h1>
 
             {/* Subtext */}
-            <p className="font-['Inter',sans-serif] mt-3 lg:mt-6 text-sm sm:text-base lg:text-xl text-slate-200 max-w-[600px] font-normal leading-relaxed">
+            <p className="mt-4 lg:mt-6 text-base sm:text-lg lg:text-xl text-slate-200 max-w-[620px] font-normal leading-relaxed">
               Delivering advanced scientific solutions, chromatography instruments, and technical services with certified precision.
             </p>
 
@@ -197,9 +218,9 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          {/* Right Side (55%): Interactive Frosted-Glass Fanned Card Carousel */}
+          {/* Right Side (50%): Interactive Frosted-Glass Fanned Card Carousel */}
           <div
-            className="w-full lg:w-[55%] flex flex-col items-center lg:pr-20 xl:pr-28 justify-center relative"
+            className="w-full lg:w-[50%] flex flex-col items-center lg:pr-16 xl:pr-20 lg:-translate-x-4 justify-center relative"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
@@ -255,7 +276,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Desktop 3-Card Visible Fanned Deck (Vertical Rectangle Proportions) */}
             <div
-              className="hidden lg:flex relative w-[370px] xl:w-[400px] h-[540px] xl:h-[580px] items-center justify-center touch-pan-y select-none"
+              className="hidden lg:flex relative w-[410px] xl:w-[440px] h-[560px] xl:h-[600px] items-center justify-center touch-pan-y select-none"
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
             >
@@ -273,10 +294,10 @@ export const Hero: React.FC<HeroProps> = ({
 
                 const zIndex = offset === 0 ? 30 : offset === 1 ? 20 : 10;
                 const cardSurface = isActive
-                  ? 'bg-gradient-to-b from-[#176B9A]/50 via-[#0D509B]/65 to-[#0B2351]/80 backdrop-blur-xl border border-white/35 shadow-[0_24px_60px_rgba(4,15,40,0.45)] opacity-100'
+                  ? 'bg-gradient-to-b from-[#176B9A]/50 via-[#0D509B]/65 to-[#0B2351]/80 backdrop-blur-xl border border-white/45 shadow-[0_30px_70px_rgba(4,15,40,0.6),0_0_25px_rgba(127,198,230,0.2)] opacity-100'
                   : offset === 1
-                  ? 'bg-[#104F73]/40 backdrop-blur-md border border-white/25 opacity-75 hover:opacity-90'
-                  : 'bg-[#0D509B]/35 backdrop-blur-md border border-white/20 opacity-50 hover:opacity-70';
+                  ? 'bg-[#104F73]/40 backdrop-blur-md border border-white/30 shadow-[0_20px_50px_rgba(4,15,40,0.45)] opacity-75 hover:opacity-90'
+                  : 'bg-[#0D509B]/35 backdrop-blur-md border border-white/25 shadow-[0_16px_40px_rgba(4,15,40,0.35)] opacity-50 hover:opacity-70';
 
                 return (
                   <div

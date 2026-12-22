@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Logo } from './common/Logo';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
@@ -43,14 +42,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
     <>
       <header
         role="banner"
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-[#0D509B] min-h-[76px] sm:min-h-[80px] flex items-center ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 bg-[#0D509B] min-h-[68px] flex items-center ${
           isScrolled || !isHomePage
-            ? 'border-b border-white/20 py-2 shadow-md shadow-black/15'
-            : 'border-b border-white/15 py-2.5'
+            ? 'border-b border-white/20 py-2.5 shadow-md shadow-black/15'
+            : 'border-b border-white/15 py-3'
         }`}
       >
-        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-[5%] flex items-center justify-between">
-          {/* Brand Logo & Wordmark */}
+        <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between">
+          {/* Brand Wordmark */}
           <a
             href="/"
             onClick={(e) => {
@@ -58,10 +57,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
               if (onNavigate) onNavigate('/');
               else window.location.href = '/';
             }}
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A] rounded"
+            className="flex flex-col justify-center leading-none group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C84A] rounded"
             aria-label="APP – BEST SERVICES ASSURED — Back to Home"
           >
-            <Logo className="h-[52px] sm:h-[58px]" variant="light" showTagline={true} />
+            <span className="font-display font-bold text-[15px] sm:text-base tracking-wide text-white">
+              APP – BEST SERVICES ASSURED
+            </span>
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-wider font-medium text-blue-100/90 mt-1">
+              Analytical Laboratory Equipment
+            </span>
           </a>
 
           {/* Desktop Navigation Links */}
