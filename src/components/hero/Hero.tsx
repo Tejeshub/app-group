@@ -232,12 +232,12 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Mobile-Only Clean Single Product Card (compact to fit in 1 screen) */}
             <div
-              className="lg:hidden w-full max-w-[340px] mx-auto bg-white border border-[#DFE7F0] rounded-2xl p-4 shadow-lg text-center space-y-2.5 cursor-pointer"
+              className="lg:hidden w-full max-w-[340px] mx-auto bg-gradient-to-b from-[#176B9A] via-[#0D509B] to-[#0B2351] border border-white/30 rounded-2xl p-4 shadow-[0_18px_45px_rgba(11,35,81,0.3)] text-center space-y-2.5 cursor-pointer"
               onClick={() => handleCardClick(0, HERO_PRODUCTS[activeIndex].slug)}
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
             >
-              <div className="w-full h-[150px] sm:h-[190px] flex items-center justify-center p-1">
+              <div className="w-full h-[150px] sm:h-[190px] rounded-xl bg-white/95 flex items-center justify-center p-2">
                 <img
                   src={HERO_PRODUCTS[activeIndex].image}
                   alt={HERO_PRODUCTS[activeIndex].name}
@@ -246,10 +246,10 @@ export const Hero: React.FC<HeroProps> = ({
                 />
               </div>
               <div className="space-y-1">
-                <div className="font-['Manrope',sans-serif] text-lg font-bold text-[#102A43] leading-snug">
+                <div className="font-['Manrope',sans-serif] text-lg font-bold text-white leading-snug">
                   {HERO_PRODUCTS[activeIndex].name}
                 </div>
-                <div className="text-xs font-mono text-slate-500">
+                <div className="text-xs font-mono text-sky-200/85">
                   {HERO_PRODUCTS[activeIndex].specValue} • {HERO_PRODUCTS[activeIndex].specLabel}
                 </div>
               </div>
@@ -267,7 +267,7 @@ export const Hero: React.FC<HeroProps> = ({
                     }}
                     aria-label={`Go to ${item.name}`}
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === activeIndex ? 'w-6 bg-[#0D509B]' : 'w-2 bg-slate-300'
+                      idx === activeIndex ? 'w-6 bg-sky-300' : 'w-2 bg-white/30'
                     }`}
                   />
                 ))}
