@@ -6,6 +6,29 @@ interface AboutPageProps {
   onNavigate: (url: string) => void;
 }
 
+const ABOUT_FAQS = [
+  {
+    question: 'What equipment does APP – BEST SERVICES ASSURED supply?',
+    answer:
+      'APP – BEST SERVICES ASSURED supplies precision chromatography instruments, analytical HPLC systems, pumps, UV-VIS and refractive index detectors, gradient boxes, autosamplers, column ovens, preparative columns, and chromatography software.',
+  },
+  {
+    question: 'How can I request a quotation or technical inquiry?',
+    answer:
+      'You can contact our Engineering & Technical Desk at eng@app-group.in or Sales at sales.appscientific@gmail.com, or call +91 86521 48996 / +91 96199 52266.',
+  },
+  {
+    question: 'Where are APP – BEST SERVICES ASSURED offices located?',
+    answer:
+      'Our Registered Office is at B-11, 01st Floor, Sai Krupa, Charkop Village, M.G. Road, Kandivali (W), Mumbai – 400067, and our Office is at Unit No. 172, 01st Floor, Evershine PCS, Chincholi Bunder, Link Road, Malad (W), Mumbai – 400064, Maharashtra, India.',
+  },
+  {
+    question: 'Are technical specifications and product manuals available?',
+    answer:
+      'Yes. Each instrument page in our Equipment Catalogue includes technical specifications and downloadable manufacturer PDF documentation where available.',
+  },
+];
+
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   const [activeCertificate, setActiveCertificate] = useState<{ title: string; url: string } | null>(null);
 
@@ -15,6 +38,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       description:
         'Learn about APP – BEST SERVICES ASSURED, an authorized distributor of precision chromatography instruments, analytical HPLC systems, and laboratory equipment in Mumbai, India.',
       path: '/about',
+      faqJsonLd: ABOUT_FAQS,
     });
     window.scrollTo(0, 0);
   }, []);
@@ -335,6 +359,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section className="py-12 lg:py-16 bg-[#F7F8FA] border-b border-slate-200" aria-label="Frequently Asked Questions">
+        <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 space-y-8">
+          <div className="space-y-2 max-w-2xl">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#176B9A] font-semibold">
+              Frequently Asked Questions
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#102A43] tracking-tight">
+              Common questions about our equipment &amp; inquiries
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {ABOUT_FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="p-6 bg-white border border-slate-200 rounded-xl space-y-2.5"
+              >
+                <h3 className="text-base sm:text-lg font-bold text-[#102A43] leading-snug">
+                  {faq.question}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

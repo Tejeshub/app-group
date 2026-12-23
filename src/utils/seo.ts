@@ -13,6 +13,10 @@ interface PageSeoOptions {
     sku?: string;
     category?: string;
   };
+  faqJsonLd?: Array<{
+    question: string;
+    answer: string;
+  }>;
 }
 
 function setMetaTag(selector: string, attr: 'name' | 'property', key: string, content: string) {
@@ -25,7 +29,7 @@ function setMetaTag(selector: string, attr: 'name' | 'property', key: string, co
   el.setAttribute('content', content);
 }
 
-export function updatePageSeo({ title, description, path, image, productJsonLd }: PageSeoOptions) {
+export function updatePageSeo({ title, description, path, image, productJsonLd, faqJsonLd }: PageSeoOptions) {
   const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
   const canonicalUrl = `${BASE_URL}${normalizedPath}`;
   const ogImage = image ? (image.startsWith('http') ? image : `${BASE_URL}${image}`) : DEFAULT_IMAGE;
@@ -74,5 +78,67 @@ export function updatePageSeo({ title, description, path, image, productJsonLd }
     }
   } else if (existingProductLd) {
     existingProductLd.remove();
+  }
+
+  const existingBreadcrumbLd = document.getElementById('breadcrumb-jsonld');
+  if (productJsonLd) {
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${BASE_URL}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Products',
+          item: `${BASE_URL}/products`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: productJsonLd.name,
+          item: canonicalUrl,
+        },
+      ],
+    };
+    const bcScript = existingBreadcrumbLd || document.createElement('script');
+    bcScript.id = 'breadcrumb-jsonld';
+    bcScript.setAttribute('type', 'application/ld+json');
+    bcScript.textContent = JSON.stringify(breadcrumbSchema);
+    if (!existingBreadcrumbLd) {
+      document.head.appendChild(bcScript);
+    }
+  } else if (existingBreadcrumbLd) {
+    existingBreadcrumbLd.remove();
+  }
+
+  const existingFaqLd = document.getElementById('faq-jsonld');
+  if (faqJsonLd && faqJsonLd.length > 0) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqJsonLd.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    };
+    const faqScript = existingFaqLd || document.createElement('script');
+    faqScript.id = 'faq-jsonld';
+    faqScript.setAttribute('type', 'application/ld+json');
+    faqScript.textContent = JSON.stringify(faqSchema);
+    if (!existingFaqLd) {
+      document.head.appendChild(faqScript);
+    }
+  } else if (existingFaqLd) {
+    existingFaqLd.remove();
   }
 }
