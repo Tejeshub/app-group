@@ -16,7 +16,7 @@ interface ServicesPageProps {
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
   useEffect(() => {
-    document.title = 'Services & Technical Support | APP Group';
+    document.title = 'Services & Technical Support | APP – BEST SERVICES ASSURED';
     window.scrollTo(0, 0);
   }, []);
 

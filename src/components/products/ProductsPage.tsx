@@ -72,7 +72,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
   useEffect(() => {
     updatePageSeo({
-      title: 'Equipment Catalogue | APP Group — Chromatography & Laboratory Systems',
+      title: 'Equipment Catalogue | APP – BEST SERVICES ASSURED',
       description:
         'Browse our complete catalogue of ECOM analytical HPLC systems, pumps, UV-VIS detectors, column ovens, autosamplers, software, and preparative chromatography equipment.',
       path: '/products',

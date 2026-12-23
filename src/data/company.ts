@@ -36,8 +36,8 @@ export interface CompanyContact {
 export const COMPANY_CONTACT: CompanyContact = {
   name: 'APP – BEST SERVICES ASSURED',
   tagline: 'Precision in Science. Excellence in Service.',
-  websiteDisplay: 'www.appanalytical.com',
-  websiteUrl: 'https://www.appanalytical.com',
+  websiteDisplay: 'app-group.in',
+  websiteUrl: 'https://app-group.in',
   gstin: '27BDOPP0137M1Z4',
   iecCode: 'BDOPP0137M',
   phones: [

@@ -134,7 +134,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     if (product) {
       // Dynamic SEO document title, canonical, meta tags, and Product JSON-LD
       updatePageSeo({
-        title: `${product.name} | APP Group Laboratory Equipment`,
+        title: `${product.name} | APP – BEST SERVICES ASSURED`,
         description: product.shortDescription || product.fullDescription.slice(0, 160),
         path: `/products/${product.slug}`,
         image: product.image,
