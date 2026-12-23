@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useRouter } from './router/useRouter';
+import { updatePageSeo } from './utils/seo';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/hero/Hero';
 import { CompanyIntro } from './components/sections/CompanyIntro';
@@ -23,7 +24,12 @@ export function App() {
       return;
     }
     if (route.type === 'home') {
-      document.title = 'APP – BEST SERVICES ASSURED | Analytical Laboratory Equipment';
+      updatePageSeo({
+        title: 'APP – BEST SERVICES ASSURED | Analytical Laboratory Equipment',
+        description:
+          'APP – BEST SERVICES ASSURED — Precision chromatography instruments, analytical HPLC, and laboratory equipment solutions in Mumbai, India.',
+        path: '/',
+      });
       if (window.location.hash) {
         const id = window.location.hash.replace('#', '');
         const el = document.getElementById(id);

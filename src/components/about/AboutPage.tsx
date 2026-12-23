@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, FileText, X } from 'lucide-react';
+import { updatePageSeo } from '../../utils/seo';
 
 interface AboutPageProps {
   onNavigate: (url: string) => void;
@@ -9,7 +10,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   const [activeCertificate, setActiveCertificate] = useState<{ title: string; url: string } | null>(null);
 
   useEffect(() => {
-    document.title = 'About Us | APP – BEST SERVICES ASSURED';
+    updatePageSeo({
+      title: 'About Us | APP – BEST SERVICES ASSURED',
+      description:
+        'Learn about APP – BEST SERVICES ASSURED, an authorized distributor of precision chromatography instruments, analytical HPLC systems, and laboratory equipment in Mumbai, India.',
+      path: '/about',
+    });
     window.scrollTo(0, 0);
   }, []);
 

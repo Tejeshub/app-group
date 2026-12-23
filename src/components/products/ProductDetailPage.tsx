@@ -3,6 +3,7 @@ import {
   getProductBySlug,
   getRelatedProducts,
 } from '../../data/products';
+import { updatePageSeo } from '../../utils/seo';
 import {
   ArrowLeft,
   ArrowRight,
@@ -131,8 +132,20 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   useEffect(() => {
     if (product) {
-      // Dynamic SEO document title and meta updates
-      document.title = `${product.name} | APP Group Laboratory Equipment`;
+      // Dynamic SEO document title, canonical, meta tags, and Product JSON-LD
+      updatePageSeo({
+        title: `${product.name} | APP Group Laboratory Equipment`,
+        description: product.shortDescription || product.fullDescription.slice(0, 160),
+        path: `/products/${product.slug}`,
+        image: product.image,
+        productJsonLd: {
+          name: product.name,
+          description: product.shortDescription || product.fullDescription.slice(0, 300),
+          image: product.image,
+          sku: product.modelCode,
+          category: product.category,
+        },
+      });
       window.scrollTo(0, 0);
     }
   }, [product]);

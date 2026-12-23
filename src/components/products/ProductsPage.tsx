@@ -4,6 +4,7 @@ import {
   PRODUCT_CATEGORIES,
   type Product,
 } from '../../data/products';
+import { updatePageSeo } from '../../utils/seo';
 import {
   Search,
   SlidersHorizontal,
@@ -70,7 +71,12 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery || '');
 
   useEffect(() => {
-    document.title = 'Equipment Catalogue | APP Group — Chromatography & Laboratory Systems';
+    updatePageSeo({
+      title: 'Equipment Catalogue | APP Group — Chromatography & Laboratory Systems',
+      description:
+        'Browse our complete catalogue of ECOM analytical HPLC systems, pumps, UV-VIS detectors, column ovens, autosamplers, software, and preparative chromatography equipment.',
+      path: '/products',
+    });
     window.scrollTo(0, 0);
   }, []);
 

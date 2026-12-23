@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { COMPANY_CONTACT, type OfficeLocation } from '../../data/company';
 import { Phone, Mail, MapPin, Globe, ExternalLink, Copy, Check } from 'lucide-react';
+import { updatePageSeo } from '../../utils/seo';
 
 interface ContactPageProps {
   onNavigate: (url: string) => void;
@@ -11,7 +12,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = `Contact Us | ${COMPANY_CONTACT.name}`;
+    updatePageSeo({
+      title: `Contact Us | ${COMPANY_CONTACT.name}`,
+      description:
+        'Contact APP – BEST SERVICES ASSURED in Mumbai for analytical HPLC systems, chromatography instruments, technical support, and equipment quotations.',
+      path: '/contact',
+    });
     window.scrollTo(0, 0);
   }, []);
 
