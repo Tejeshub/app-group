@@ -141,6 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath = '/', onNavigate })
                 <li key={item.label}>
                   <a
                     href={item.href}
+                    tabIndex={mobileMenuOpen ? 0 : -1}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick(item);

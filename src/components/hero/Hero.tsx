@@ -151,6 +151,8 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src="/app-logo-transparent.webp"
                 alt="APP – BEST SERVICES ASSURED"
+                width={1536}
+                height={763}
                 className="relative z-10 h-[clamp(5.25rem,8.5vw,9.5rem)] w-auto object-contain block"
                 loading="eager"
               />
@@ -254,7 +256,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </div>
               <div
-                className="flex items-center justify-center gap-2 pt-1"
+                className="flex items-center justify-center gap-1 pt-1"
                 onClick={(e) => e.stopPropagation()}
               >
                 {HERO_PRODUCTS.map((item, idx) => (
@@ -266,10 +268,14 @@ export const Hero: React.FC<HeroProps> = ({
                       setActiveIndex(idx);
                     }}
                     aria-label={`Go to ${item.name}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === activeIndex ? 'w-6 bg-sky-300' : 'w-2 bg-white/30'
-                    }`}
-                  />
+                    className="min-w-[24px] min-h-[24px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 rounded-full"
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all duration-300 block ${
+                        idx === activeIndex ? 'w-6 bg-sky-300' : 'w-2 bg-white/40'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
@@ -332,7 +338,7 @@ export const Hero: React.FC<HeroProps> = ({
                     {/* Integrated Glass Footer inside Card */}
                     <div className="flex items-end justify-between gap-3 pt-1">
                       <div className="min-w-0">
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-sky-200/85">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-sky-100">
                           Verified Instrument
                         </div>
                         <div className="font-['Manrope',sans-serif] text-lg font-semibold text-white leading-snug line-clamp-2">
@@ -384,7 +390,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-1">
                 {HERO_PRODUCTS.map((item, idx) => (
                   <button
                     key={item.slug}
@@ -394,12 +400,16 @@ export const Hero: React.FC<HeroProps> = ({
                       setActiveIndex(idx);
                     }}
                     aria-label={`Go to ${item.name}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === activeIndex
-                        ? 'w-10 bg-[#174B91]'
-                        : 'w-4 bg-[#CBD5E1] hover:bg-[#94A3B8]'
-                    }`}
-                  />
+                    className="min-w-[24px] min-h-[24px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#174B91] rounded-full"
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all duration-300 block ${
+                        idx === activeIndex
+                          ? 'w-10 bg-[#174B91]'
+                          : 'w-4 bg-[#94A3B8] hover:bg-[#64748B]'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 
