@@ -15,6 +15,8 @@
   Cache-Control: public, max-age=86400
 
 /documents/certificates/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: default-src 'self'; frame-ancestors 'self'
   Cache-Control: public, max-age=86400
