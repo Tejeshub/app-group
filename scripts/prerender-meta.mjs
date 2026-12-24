@@ -107,7 +107,6 @@ for (const p of products) {
   const routePath = `/products/${p.slug}`;
   const canonicalUrl = `${BASE_URL}${routePath}`;
   const desc = p.shortDescription || (p.fullDescription ? p.fullDescription.slice(0, 160) : p.name);
-  const img = p.image ? (p.image.startsWith('http') ? p.image : `${BASE_URL}${p.image}`) : DEFAULT_IMAGE;
 
   buildRouteHtml({
     title: `${p.name} | APP – BEST SERVICES ASSURED`,
@@ -115,20 +114,6 @@ for (const p of products) {
     routePath,
     image: p.image,
     extraJsonLd: [
-      {
-        id: 'product-jsonld',
-        schema: {
-          '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: p.name,
-          description: desc,
-          image: img,
-          url: canonicalUrl,
-          ...(p.modelCode ? { sku: p.modelCode, mpn: p.modelCode } : {}),
-          ...(p.category ? { category: p.category } : {}),
-          brand: { '@type': 'Brand', name: 'ECOM' },
-        },
-      },
       {
         id: 'breadcrumb-jsonld',
         schema: {

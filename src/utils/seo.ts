@@ -54,29 +54,7 @@ export function updatePageSeo({ title, description, path, image, productJsonLd, 
   canonical.setAttribute('href', canonicalUrl);
 
   const existingProductLd = document.getElementById('product-jsonld');
-  if (productJsonLd) {
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: productJsonLd.name,
-      description: productJsonLd.description,
-      image: productJsonLd.image.startsWith('http') ? productJsonLd.image : `${BASE_URL}${productJsonLd.image}`,
-      url: canonicalUrl,
-      ...(productJsonLd.sku ? { sku: productJsonLd.sku, mpn: productJsonLd.sku } : {}),
-      ...(productJsonLd.category ? { category: productJsonLd.category } : {}),
-      brand: {
-        '@type': 'Brand',
-        name: 'ECOM',
-      },
-    };
-    const script = existingProductLd || document.createElement('script');
-    script.id = 'product-jsonld';
-    script.setAttribute('type', 'application/ld+json');
-    script.textContent = JSON.stringify(schema);
-    if (!existingProductLd) {
-      document.head.appendChild(script);
-    }
-  } else if (existingProductLd) {
+  if (existingProductLd) {
     existingProductLd.remove();
   }
 
